@@ -1,0 +1,1 @@
+// trainingApi: CRUD for træninger
