@@ -3,6 +3,7 @@ import TeamsPage from "./pages/TeamsPage.jsx";
 import TeamDetailPage from "./pages/TeamDetailPage.jsx";
 import CreateTeamPage from "./pages/CreateTeamPage.jsx";
 import EditTeamPage from "./pages/EditTeamPage.jsx";
+import CreateMemberPage from "./pages/CreateMemberPage.jsx";
 
 export default function App() {
     return (
@@ -13,6 +14,8 @@ export default function App() {
                 <Route path="/teams/:id" element={<TeamDetailPage />} />
                 <Route path="/teams/create" element={<CreateTeamPage />} />
                 <Route path="/teams/:id/edit" element={<EditTeamPage />} />
+                <Route path="/members/create" element={<CreateMemberPage />} />
+
             </Routes>
         </BrowserRouter>
     );
