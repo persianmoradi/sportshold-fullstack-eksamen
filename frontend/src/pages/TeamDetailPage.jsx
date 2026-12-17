@@ -1,7 +1,8 @@
-
 import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router";
 import { getTeamById, getTeamMembers, deleteTeam } from "../api/teamApi.js";
+import CapacityBar from "../components/teams/CapacityBar.jsx";
+import TeamInfo from "../components/teams/TeamInfo.jsx";
 
 export default function TeamDetailPage() {
     const { id } = useParams();
@@ -64,7 +65,6 @@ export default function TeamDetailPage() {
             <Link to="/teams">Tilbage til holdoversigt</Link>
 
             <h1>{team.name}</h1>
-
             <Link to={`/teams/${id}/edit`}>Rediger hold</Link>
 
             <button onClick={handleDelete}>
@@ -73,14 +73,9 @@ export default function TeamDetailPage() {
 
             {error && <p>{error}</p>}
 
-            <h2>Holdinformation</h2>
-
-            <p>Sportsgren ID: {team.sports_id}</p>
-            <p>Træner ID: {team.coach_id}</p>
-            <p>Køn: {team.gender}</p>
-            <p>Aldersgruppe: {team.age_group}</p>
-            <p>Kapacitet: {team.max_members}</p>
-            <p>Antal medlemmer: {members.length}</p>
+            <TeamInfo
+            team={team}
+            memberCount={members.length}/>
 
             <h2>Medlemmer</h2>
 

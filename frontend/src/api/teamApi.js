@@ -1,6 +1,8 @@
 import { teams } from "../mocks/teams.js";
 import { members } from "../mocks/members.js";
 import { teamMembers } from "../mocks/teamMembers.js";
+import { sports } from "../mocks/sports.js";
+import { coaches } from "../mocks/coaches.js";
 
 // const API_URL = "http://localhost:3000/teams";
 
@@ -9,12 +11,42 @@ import { teamMembers } from "../mocks/teamMembers.js";
 
 // Hent alle hold
 export async function getTeams() {
-    return [...teams];
+    return teams.map(team => ({
+        ...team,
+
+        sport_name: sports.find(
+            sport => sport.id === team.sports_id
+        )?.name,
+
+        coach_name: coaches.find(
+            coach => coach.id === team.coach_id
+        )?.name,
+
+        member_count: teamMembers.filter(
+            tm => tm.team_id === team.id
+        ).length
+    }));
 }
 
 // Hent et bestemt hold
 export async function getTeamById(id) {
-    return teams.find(team => team.id === Number(id));
+    const team = teams.find(team => team.id === Number(id));
+
+    if (!team) {
+        return undefined;
+    }
+
+    return {
+        ...team,
+
+        sport_name: sports.find(
+            sport => sport.id === team.sports_id
+        )?.name,
+
+        coach_name: coaches.find(
+            coach => coach.id === team.coach_id
+        )?.name
+    };
 }
 
 // Opret et hold

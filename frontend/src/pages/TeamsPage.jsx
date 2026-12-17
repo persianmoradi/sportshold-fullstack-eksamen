@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { getTeams } from "../api/teamApi.js";
 import { Link } from "react-router";
+import TeamList from "../components/teams/TeamList.jsx";
 
 export default function TeamsPage() {
     const [teams, setTeams] = useState([]);
@@ -33,38 +34,10 @@ export default function TeamsPage() {
     return (
         <div>
             <h1>Holdoversigt</h1>
+    
             <Link to="/teams/create">Opret nyt hold</Link>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Holdnavn</th>
-                        <th>Sportsgren ID</th>
-                        <th>Træner ID</th>
-                        <th>Køn</th>
-                        <th>Aldersgruppe</th>
-                        <th>Kapacitet</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    {teams.map(team => (
-                        <tr key={team.id}>
-                            <td>{team.id}</td>
-                            <td>
-                                <Link to={`/teams/${team.id}`}>
-                                    {team.name}
-                                </Link>
-                            </td>
-                            <td>{team.sports_id}</td>
-                            <td>{team.coach_id}</td>
-                            <td>{team.gender}</td>
-                            <td>{team.age_group}</td>
-                            <td>{team.max_members}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+    
+            <TeamList teams={teams} />
         </div>
     );
 }
