@@ -1,18 +1,7 @@
 // coachApi: hent trænere (til dropdowns)
 
-import { coaches } from "../mocks/coaches.js";
+const API_URL = "http://localhost:3000/coaches";
 
-// const API_URL = "http://localhost:3000/coaches";
-
-// ========== MOCK DATA ==========
-
-export async function getCoaches() {
-    return [...coaches];
-}
-
-// ========== REST API ==========
-
-/*
 export async function getCoaches() {
     const response = await fetch(API_URL);
 
@@ -22,4 +11,3 @@ export async function getCoaches() {
 
     return response.json();
 }
-*/

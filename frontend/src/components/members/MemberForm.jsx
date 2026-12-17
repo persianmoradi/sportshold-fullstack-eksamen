@@ -1,14 +1,14 @@
 // MemberForm: form til både opret og rediger medlem
 import { useState } from "react";
 
-export default function MemberForm ({onSubmit, submitLabel, sports}) {
+export default function MemberForm ({onSubmit, submitLabel, teams}) {
 
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [birthDate, setBirthDate] = useState("");
     const [gender,setGender] = useState("female");
-    const [sport, setSport] = useState ("");
+    const [teamId, setTeamId] = useState ("");
 
 
     function handleSubmit(event) {
@@ -19,7 +19,7 @@ export default function MemberForm ({onSubmit, submitLabel, sports}) {
             email: email,
             birth_date: birthDate,
             gender: gender,
-            sports_id: Number (sport)
+            team_id: Number (teamId)
         };
 
         onSubmit(member);
@@ -69,13 +69,13 @@ export default function MemberForm ({onSubmit, submitLabel, sports}) {
             </div>
             
             <div>
-                <label>Sport</label>
+                <label>Team</label>
                 <select
-                value={sport} onChange={event => setSport(event.target.value)}
+                value={teamId} onChange={event => setTeamId(event.target.value)}
                 required >
-                <option value="">Choose a sport</option>
-                    {sports.map(s => (
-                        <option key={s.id} value={s.id}>{s.name}</option>
+                <option value="">Choose a team</option>
+                    {teams.map(team => (
+                        <option key={team.id} value={team.id}>{team.name}</option>
                     ))}
                </select>
             </div>

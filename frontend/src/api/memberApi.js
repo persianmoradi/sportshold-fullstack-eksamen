@@ -1,13 +1,26 @@
-import { members } from "../mocks/members.js";
+const API_URL = "http://localhost:3000/members";
 
 export async function getMembers() {
-    return members;
+    const response = await fetch(API_URL);
+
+    if (!response.ok) {
+        throw new Error("Could not fetch members");
+    }
+
+    return response.json();
 }
 
-export async function getMemberById(id) {
-    return members.find(member => member.id === id);
-}
+export async function createMember(member) {
+    const response = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(member)
+    });
+    const data = await response.json();
 
-export async function getMembersByTeamId(teamId) {
-    return members.filter(member => member.teamId === teamId);
+    if (!response.ok) {
+        throw new Error(data.message);
+    }
+
+    return data;
 }

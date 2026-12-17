@@ -1,17 +1,45 @@
+import { useState, useEffect } from "react";
+import { useNavigate } from "react-router";
 import MemberForm from "../components/members/MemberForm.jsx";
-import { sports } from "../mocks/sports.js";
+import { getTeams } from "../api/teamApi.js";
+import { createMember } from "../api/memberApi.js";
 
 export default function CreateMemberPage() {
+    const navigate = useNavigate();
+    const [teams, setTeams] = useState([]);
+    const [error, setError] = useState(null);
 
-    function handleSubmit(member) {
-        console.log(member);
+    useEffect(() => {
+        async function loadTeams() {
+            try {
+                setTeams(await getTeams());
+            } catch (error) {
+                setError(error.message);
+            }
+        }
+
+        loadTeams();
+    }, []);
+
+    async function handleSubmit(member) {
+        setError(null);
+
+        try {
+            await createMember(member);
+            navigate(`/teams/${member.team_id}`);
+        } catch (error) {
+            setError(error.message);
+        }
     }
 
     return (
         <div>
             <h1>Opret medlem</h1>
+
+            {error && <p>{error}</p>}
+
             <MemberForm
-                sports={sports}
+                teams={teams}
                 onSubmit={handleSubmit}
                 submitLabel="Opret medlem"
             />

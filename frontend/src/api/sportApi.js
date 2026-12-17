@@ -1,19 +1,7 @@
 // sportApi: hent sportsgrene (til dropdowns)
 
+const API_URL = "http://localhost:3000/sports";
 
-import { sports } from "../mocks/sports.js";
-
-// const API_URL = "http://localhost:3000/sports";
-
-// ========== MOCK DATA ==========
-
-export async function getSports() {
-    return [...sports];
-}
-
-// ========== REST API ==========
-
-/*
 export async function getSports() {
     const response = await fetch(API_URL);
 
@@ -23,4 +11,3 @@ export async function getSports() {
 
     return response.json();
 }
-*/
