@@ -1,0 +1,26 @@
+info:
+  name: POST sport
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:3000/sports
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Golf"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: bru.setVar("sport_id", res.body.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

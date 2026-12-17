@@ -1,0 +1,31 @@
+info:
+  name: POST team
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: http://localhost:3000/teams
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Test Hold",
+        "sports_id": 1,
+        "coach_id": 1,
+        "gender": "mixed",
+        "age_group": "U12",
+        "max_members": 10
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: bru.setVar("team_id", res.body.id);
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

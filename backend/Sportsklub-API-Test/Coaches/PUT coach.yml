@@ -1,0 +1,22 @@
+info:
+  name: PUT coach
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:3000/coaches/{{coach_id}}
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Nyt Navn",
+        "sports_id": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

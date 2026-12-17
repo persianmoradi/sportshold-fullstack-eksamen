@@ -1,0 +1,26 @@
+info:
+  name: PUT team
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:3000/teams/{{team_id}}
+  body:
+    type: json
+    data: |-
+      {
+        "name": "Nyt Holdnavn",
+        "sports_id": 1,
+        "coach_id": 1,
+        "gender": "mixed",
+        "age_group": "U12",
+        "max_members": 12
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

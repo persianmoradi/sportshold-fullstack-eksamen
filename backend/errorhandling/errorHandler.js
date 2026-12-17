@@ -15,6 +15,19 @@ export default (err, req, res, next) => {
     err.message = "Already exists";
   }
 
+  // Postgres foreign key violation: en række peger på noget, der ikke findes,
+  // eller en række bruges andre steder og kan ikke slettes
+  if (err.code === "23503") {
+    err.statusCode = 409;
+    err.message = "Referenced record does not exist or is still in use";
+  }
+
+  // Postgres ugyldigt format, fx tekst hvor der skal være et tal som id
+  if (err.code === "22P02") {
+    err.statusCode = 400;
+    err.message = "Invalid input format";
+  }
+
   const statusCode = err.statusCode || 500;
 
   let error = err.error || "Internal Server Error";

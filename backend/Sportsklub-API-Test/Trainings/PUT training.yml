@@ -1,0 +1,24 @@
+info:
+  name: PUT training
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: http://localhost:3000/trainings/{{training_id}}
+  body:
+    type: json
+    data: |-
+      {
+        "team_id": 1,
+        "facility_id": 9,
+        "starts_at": "2027-02-01T10:00:00",
+        "ends_at": "2027-02-01T11:30:00"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

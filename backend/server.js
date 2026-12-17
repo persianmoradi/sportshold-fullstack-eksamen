@@ -3,13 +3,14 @@
 
 // Routes Import
 import express from "express";
+import cors from "cors";
 import coachesRouter from "./routes/coach.routes.js";
 import facilitiesRouter from "./routes/facility.routes.js"
 import membersRouter from "./routes/member.routes.js";
 import sportsRouter from "./routes/sport.routes.js";
 import teamsRouter from "./routes/team.routes.js";
 import trainingsRouter from "./routes/training.routes.js"
-import errorhandler from "./errorhandling/errorhandler.js";
+import errorHandler from "./errorhandling/errorHandler.js";
 
 // Server Setup
 const app = express();
@@ -20,6 +21,8 @@ const port = 3000;
 // Gør at vi kan læse JSON i req.body (POST og PUT)
 app.use(express.json()); 
 
+// Gør at frontenden (React) må hente data fra API'et
+app.use(cors());
 
 //  COACHES:
 app.use(coachesRouter);
@@ -30,10 +33,8 @@ app.use(facilitiesRouter);
 //  MEMBERS:
 app.use(membersRouter);
 
-
 //  SPORTS:
 app.use(sportsRouter);
-
 
 //  TEAMS:
 app.use(teamsRouter);
@@ -42,7 +43,7 @@ app.use(teamsRouter);
 app.use(trainingsRouter);
 
 // Error Handling Middleware
-app.use(errorhandler);
+app.use(errorHandler);
 
 //  Server Start
 app.listen(port, () => {
