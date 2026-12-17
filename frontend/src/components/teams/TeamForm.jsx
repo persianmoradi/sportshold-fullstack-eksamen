@@ -5,7 +5,6 @@ import { getSports } from "../../api/sportApi.js";
 import { getCoaches } from "../../api/coachApi.js";
 
 const age_groups = [
-    "U8",
     "U10",
     "U12",
     "U14",

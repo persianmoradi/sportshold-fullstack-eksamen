@@ -1,183 +1,70 @@
-import { teams } from "../mocks/teams.js";
-import { members } from "../mocks/members.js";
-import { teamMembers } from "../mocks/teamMembers.js";
-import { sports } from "../mocks/sports.js";
-import { coaches } from "../mocks/coaches.js";
+import { getSports } from "./sportApi.js";
+import { getCoaches } from "./coachApi.js";
+import { getMembers } from "./memberApi.js";
 
-// const API_URL = "http://localhost:3000/teams";
+const API_URL = "http://localhost:3000/teams";
 
+// fælles for alle kald: send, og vis backendens fejlbesked hvis det går galt
+async function request(url, options) {
+    const response = await fetch(url, options);
+    const data = await response.json();
 
-// ========== MOCK DATA ==========
-
-// Hent alle hold
-export async function getTeams() {
-    return teams.map(team => ({
-        ...team,
-
-        sport_name: sports.find(
-            sport => sport.id === team.sports_id
-        )?.name,
-
-        coach_name: coaches.find(
-            coach => coach.id === team.coach_id
-        )?.name,
-
-        member_count: teamMembers.filter(
-            tm => tm.team_id === team.id
-        ).length
-    }));
-}
-
-// Hent et bestemt hold
-export async function getTeamById(id) {
-    const team = teams.find(team => team.id === Number(id));
-
-    if (!team) {
-        return undefined;
+    if (!response.ok) {
+        throw new Error(data.message);
     }
 
+    return data;
+}
+
+// siderne skal bruge navne og antal, men backend sender kun id'er
+function addNames(team, sports, coaches) {
     return {
         ...team,
-
-        sport_name: sports.find(
-            sport => sport.id === team.sports_id
-        )?.name,
-
-        coach_name: coaches.find(
-            coach => coach.id === team.coach_id
-        )?.name
+        sport_name: sports.find(sport => sport.id === team.sports_id)?.name,
+        coach_name: coaches.find(coach => coach.id === team.coach_id)?.name,
+        member_count: team.member_ids.length
     };
 }
 
-// Opret et hold
-export async function createTeam(team) {
-    team.id = Math.max(0, ...teams.map(t => t.id)) + 1;
-    teams.push(team);
-    return team;
-}
-
-// Opdater et hold
-export async function updateTeam(id, updatedTeam) {
-    const team = teams.find(team => team.id === Number(id));
-
-    if (!team) {
-        throw new Error("Team not found");
-    }
-
-    Object.assign(team, updatedTeam);
-    return team;
-}
-
-// Slet et hold
-export async function deleteTeam(id) {
-    const index = teams.findIndex(team => team.id === Number(id));
-
-    if (index === -1) {
-        throw new Error("Team not found");
-    }
-
-    teams.splice(index, 1);
-
-    // Fjern holdets medlemsrelationer
-    for (let i = teamMembers.length - 1; i >= 0; i--) {
-        if (teamMembers[i].team_id === Number(id)) {
-            teamMembers.splice(i, 1);
-        }
-    }
-}
-
-// Hent medlemmer på et hold
-export async function getTeamMembers(id) {
-    const relations = teamMembers.filter(
-        tm => tm.team_id === Number(id)
-    );
-
-    const memberIds = relations.map(tm => tm.member_id);
-
-    return members.filter(member => memberIds.includes(member.id));
-}
-
-
-// ========== REST API ==========
-
-/*
-
-// Hent alle hold
 export async function getTeams() {
-    const response = await fetch(API_URL);
+    const teams = await request(API_URL);
+    const sports = await getSports();
+    const coaches = await getCoaches();
 
-    if (!response.ok) {
-        throw new Error("Could not fetch teams");
-    }
-
-    return response.json();
+    return teams.map(team => addNames(team, sports, coaches));
 }
 
-// Hent et bestemt hold
 export async function getTeamById(id) {
-    const response = await fetch(`${API_URL}/${id}`);
+    const team = await request(`${API_URL}/${id}`);
+    const sports = await getSports();
+    const coaches = await getCoaches();
 
-    if (!response.ok) {
-        throw new Error("Could not fetch team");
-    }
-
-    return response.json();
+    return addNames(team, sports, coaches);
 }
 
-// Opret et hold
 export async function createTeam(team) {
-    const response = await fetch(API_URL, {
+    return request(API_URL, {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(team)
     });
-
-    if (!response.ok) {
-        throw new Error("Could not create team");
-    }
-
-    return response.json();
 }
 
-// Opdater et hold
 export async function updateTeam(id, updatedTeam) {
-    const response = await fetch(`${API_URL}/${id}`, {
+    return request(`${API_URL}/${id}`, {
         method: "PUT",
-        headers: {
-            "Content-Type": "application/json"
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(updatedTeam)
     });
-
-    if (!response.ok) {
-        throw new Error("Could not update team");
-    }
-
-    return response.json();
 }
 
-// Slet et hold
 export async function deleteTeam(id) {
-    const response = await fetch(`${API_URL}/${id}`, {
-        method: "DELETE"
-    });
-
-    if (!response.ok) {
-        throw new Error("Could not delete team");
-    }
+    return request(`${API_URL}/${id}`, { method: "DELETE" });
 }
 
-// Hent medlemmer på et hold
 export async function getTeamMembers(id) {
-    const response = await fetch(`${API_URL}/${id}/members`);
+    const team = await request(`${API_URL}/${id}`);
+    const members = await getMembers();
 
-    if (!response.ok) {
-        throw new Error("Could not fetch team members");
-    }
-
-    return response.json();
+    return members.filter(member => team.member_ids.includes(member.id));
 }
-
-*/
