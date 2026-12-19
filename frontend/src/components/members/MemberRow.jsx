@@ -10,8 +10,8 @@ export default function MemberRow({ member }) {
             <td>{member.name}</td>
             <td>{member.email}</td>
             <td>{member.gender}</td>
-            <td>{member.birht_date}</td>
-            <td>{member.sports_id}</td>
+            <td>{member.birth_date}</td>
+            <td>{member.sports.join(", ")}</td>
         </tr>
     );
 }
