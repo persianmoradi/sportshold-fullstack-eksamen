@@ -4,16 +4,23 @@ import MemberForm from "../components/members/MemberForm.jsx";
 import { getTeams } from "../api/teamApi.js";
 import { createMember } from "../api/memberApi.js";
 import ErrorMessage from "../components/common/ErrorMessage.jsx";
+import { getSports } from "../api/sportApi.js";
+
 
 export default function CreateMemberPage() {
     const navigate = useNavigate();
     const [teams, setTeams] = useState([]);
     const [error, setError] = useState(null);
+    const [sports, setSports] = useState([]);
+
+
 
     useEffect(() => {
         async function loadTeams() {
             try {
                 setTeams(await getTeams());
+                setSports(await getSports());
+
             } catch (error) {
                 setError(error.message);
             }
@@ -40,6 +47,7 @@ export default function CreateMemberPage() {
             <ErrorMessage message={error} />
 
             <MemberForm
+                sports={sports}
                 teams={teams}
                 onSubmit={handleSubmit}
                 submitLabel="Opret medlem"

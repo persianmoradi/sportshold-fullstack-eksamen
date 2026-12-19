@@ -1,13 +1,14 @@
 // MemberForm: form til både opret og rediger medlem
 import { useState } from "react";
 
-export default function MemberForm ({onSubmit, submitLabel, teams}) {
+export default function MemberForm ({onSubmit, submitLabel, teams, sports}) {
 
 
     const [name, setName] = useState("");
     const [email, setEmail] = useState("");
     const [birthDate, setBirthDate] = useState("");
     const [gender,setGender] = useState("female");
+    const [sportId, setSportId] = useState ("");
     const [teamId, setTeamId] = useState ("");
 
 
@@ -48,7 +49,7 @@ export default function MemberForm ({onSubmit, submitLabel, teams}) {
             </div>
             
             <div>
-                <label>Birthdate</label>
+                <label>Fødselsdato</label>
                 <input 
                 type="date"
                 value={birthDate}
@@ -58,23 +59,39 @@ export default function MemberForm ({onSubmit, submitLabel, teams}) {
             </div>
             
             <div>
-                <label>Gender</label>
+                <label>Køn</label>
                 <select
                 value={gender}
                 onChange={event => setGender(event.target.value)}
                 >
-                    <option value="female">Female</option>
-                    <option value="male">Male</option>
+                    <option value="female">Kvinde</option>
+                    <option value="male">Mand</option>
                 </select>
             </div>
-            
+             <div>
+                <label>Sport</label>
+                <select
+                value={sportId} onChange={event => setSportId(event.target.value)}
+                required >
+                <option value="">Vælg sport</option>
+                    {sports.map(sport => (
+                        <option key={sport.id} value={sport.id}>{sport.name}</option>
+                    ))}
+               </select>
+            </div>
+
+
             <div>
-                <label>Team</label>
+                <label>Hold</label>
                 <select
                 value={teamId} onChange={event => setTeamId(event.target.value)}
                 required >
-                <option value="">Choose a team</option>
-                    {teams.map(team => (
+                    
+                <option value="">Vælg et hold</option>
+                        {teams
+                        .filter(team => team.sports_id === Number(sportId))
+
+                        .map(team => (
                         <option key={team.id} value={team.id}>{team.name}</option>
                     ))}
                </select>

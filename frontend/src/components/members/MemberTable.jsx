@@ -8,8 +8,8 @@ export default function MemberTable({ members }) {
                 <tr>
                     <th>Navn</th>
                     <th>Email</th>
-                    <th>Gender</th>
-                    <th>Birthdate</th>
+                    <th>Køn</th>
+                    <th>Fødselsdato</th>
                     <th>Sport</th>
 
                 </tr>
