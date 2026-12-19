@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import MemberForm from "../components/members/MemberForm.jsx";
 import { getTeams } from "../api/teamApi.js";
 import { createMember } from "../api/memberApi.js";
+import ErrorMessage from "../components/common/ErrorMessage.jsx";
 
 export default function CreateMemberPage() {
     const navigate = useNavigate();
@@ -36,7 +37,7 @@ export default function CreateMemberPage() {
         <div>
             <h1>Opret medlem</h1>
 
-            {error && <p>{error}</p>}
+            <ErrorMessage message={error} />
 
             <MemberForm
                 teams={teams}
