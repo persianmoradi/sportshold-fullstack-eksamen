@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { getTeams } from "../api/teamApi.js";
 import { Link } from "react-router";
 import TeamList from "../components/teams/TeamList.jsx";
+import LoadingSpinner from "../components/common/LoadingSpinner.jsx";
 
 export default function TeamsPage() {
     const [teams, setTeams] = useState([]);
@@ -24,7 +25,7 @@ export default function TeamsPage() {
     }, []);
 
     if (loading) {
-        return <p>Indlæser hold</p>;
+        return <LoadingSpinner message="Indlæser hold..." />;
     }
 
     if (error) {

@@ -68,3 +68,23 @@ export async function getTeamMembers(id) {
 
     return members.filter(member => team.member_ids.includes(member.id));
 }
+
+export async function addMemberToTeam(teamId, memberId) {
+    const team = await request(`${API_URL}/${teamId}`);
+
+    return updateTeam(teamId, {
+        ...team,
+        member_ids: [...team.member_ids, Number(memberId)]
+    });
+}
+
+export async function removeMemberFromTeam(teamId, memberId) {
+    const team = await request(`${API_URL}/${teamId}`);
+
+    return updateTeam(teamId, {
+        ...team,
+        member_ids: team.member_ids.filter(
+            id => id !== Number(memberId)
+        )
+    });
+}
