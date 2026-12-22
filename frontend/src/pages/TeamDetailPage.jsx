@@ -1,14 +1,28 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router";
-import { getTeamById, getTeamMembers, deleteTeam } from "../api/teamApi.js";
-import CapacityBar from "../components/teams/CapacityBar.jsx";
+import { getMembers } from "../api/memberApi.js";
 import TeamInfo from "../components/teams/TeamInfo.jsx";
+import TeamMemberList from "../components/teams/TeamMemberList.jsx";
+import AddMemberToTeam from "../components/teams/AddMemberToTeam.jsx";
+import LoadingSpinner from "../components/common/LoadingSpinner.jsx";
+
+import {
+    getTeamById,
+    getTeamMembers,
+    deleteTeam,
+    addMemberToTeam,
+    removeMemberFromTeam
+} from "../api/teamApi.js";
 
 export default function TeamDetailPage() {
     const { id } = useParams();
     const navigate = useNavigate();
+
     const [team, setTeam] = useState(null);
     const [members, setMembers] = useState([]);
+
+    const [allMembers, setAllMembers] = useState([]);
+
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -16,13 +30,17 @@ export default function TeamDetailPage() {
         async function loadTeam() {
             setLoading(true);
             setError(null);
+            setTeam(null);
 
             try {
                 const teamData = await getTeamById(id);
                 const memberData = await getTeamMembers(id);
 
+                const allMemberData = await getMembers();
+
                 setTeam(teamData);
                 setMembers(memberData);
+                setAllMembers(allMemberData);
             } catch (error) {
                 setError(error.message);
             } finally {
@@ -33,13 +51,54 @@ export default function TeamDetailPage() {
         loadTeam();
     }, [id]);
 
-    //Funktion til sletning af hold
+    const availableMembers = allMembers.filter(
+        member => !members.some(
+            teamMember => teamMember.id === member.id
+        )
+    );
+
+    async function handleAddMember(memberId) {
+        setError(null);
+
+        try {
+            await addMemberToTeam(id, memberId);
+
+            const updatedMembers = await getTeamMembers(id);
+            setMembers(updatedMembers);
+
+            return true;
+        } catch (error) {
+            setError(error.message);
+            return false;
+        }
+    }
+
+    async function handleRemoveMember(memberId) {
+        const confirmed = window.confirm(
+            "Er du sikker på, at du vil fjerne medlemmet fra holdet?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        setError(null);
+
+        try {
+            await removeMemberFromTeam(id, memberId);
+
+            const updatedMembers = await getTeamMembers(id);
+            setMembers(updatedMembers);
+        } catch (error) {
+            setError(error.message);
+        }
+    }
+
     async function handleDelete() {
         const confirmed = window.confirm(
             "Er du sikker på, at du vil slette dette hold?"
         );
 
-        // Afslut funktionen, hvis brugeren annullerer
         if (!confirmed) {
             return;
         }
@@ -53,7 +112,7 @@ export default function TeamDetailPage() {
     }
 
     if (loading) {
-        return <p>Indlæser hold...</p>;
+        return <LoadingSpinner message="Indlæser hold..." />;
     }
 
     if (!team) {
@@ -65,6 +124,7 @@ export default function TeamDetailPage() {
             <Link to="/teams">Tilbage til holdoversigt</Link>
 
             <h1>{team.name}</h1>
+
             <Link to={`/teams/${id}/edit`}>Rediger hold</Link>
 
             <button onClick={handleDelete}>
@@ -74,32 +134,21 @@ export default function TeamDetailPage() {
             {error && <p>{error}</p>}
 
             <TeamInfo
-            team={team}
-            memberCount={members.length}/>
+                team={team}
+                memberCount={members.length}
+            />
 
-            <h2>Medlemmer</h2>
+            {/* Erstatter den tidligere tabel */}
+            <TeamMemberList
+                members={members}
+                onRemove={handleRemoveMember}
+            />
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Navn</th>
-                        <th>Email</th>
-                        <th>Fødselsdato</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    {members.map(member => (
-                        <tr key={member.id}>
-                            <td>{member.id}</td>
-                            <td>{member.name}</td>
-                            <td>{member.email}</td>
-                            <td>{member.birth_date}</td>
-                        </tr>
-                    ))}
-                </tbody>
-            </table>
+            {/* Formular til tilføjelse af medlemmer */}
+            <AddMemberToTeam
+                availableMembers={availableMembers}
+                onAdd={handleAddMember}
+            />
         </div>
     );
 }
