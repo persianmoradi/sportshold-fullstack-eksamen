@@ -71,7 +71,10 @@ export default function MemberForm ({onSubmit, submitLabel, teams, sports}) {
              <div>
                 <label>Sport</label>
                 <select
-                value={sportId} onChange={event => setSportId(event.target.value)}
+                    value={sportId} onChange={event => {
+                     setSportId(event.target.value);
+                     setTeamId("");
+                    }}
                 required >
                 <option value="">Vælg sport</option>
                     {sports.map(sport => (
