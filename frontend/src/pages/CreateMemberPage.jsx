@@ -5,6 +5,7 @@ import { getTeams } from "../api/teamApi.js";
 import { createMember } from "../api/memberApi.js";
 import ErrorMessage from "../components/common/ErrorMessage.jsx";
 import { getSports } from "../api/sportApi.js";
+import { Link } from "react-router";
 
 
 export default function CreateMemberPage() {
@@ -42,6 +43,8 @@ export default function CreateMemberPage() {
 
     return (
         <div>
+            <Link to="/members">Tilbage til medlemsliste</Link>
+
             <h1>Opret medlem</h1>
 
             <ErrorMessage message={error} />
