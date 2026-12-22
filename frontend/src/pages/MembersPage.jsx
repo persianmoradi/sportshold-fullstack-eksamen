@@ -9,8 +9,12 @@ export default function MembersPage() {
     const [members, setMembers] = useState([]);
     const [search, setSearch] = useState("");
 
+
+
     const filteredMembers = members.filter(member => 
     member.name.toLowerCase().includes(search.toLowerCase()))
+
+ 
 
     useEffect(() => {
         getMembers().then(data => setMembers(data));
