@@ -1,0 +1,51 @@
+import { useState, useEffect } from "react";
+import StatCard from "../components/dashboard/StatCard.jsx";
+import UpcomingTrainings from "../components/dashboard/UpcomingTrainings.jsx";
+import { getTeams } from "../api/teamApi.js";
+import { getMembers } from "../api/memberApi.js";
+import { getTrainings } from "../api/trainingApi.js";
+import { getFacilities } from "../api/facilityApi.js";
+
+export default function DashboardPage() {
+    const [teams, setTeams] = useState([]);
+    const [members, setMembers] = useState([]);
+    const [trainings, setTrainings] = useState([]);
+    const [facilities, setFacilities] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+        async function loadData() {
+            try {
+                setTeams(await getTeams());
+                setMembers(await getMembers());
+                setTrainings(await getTrainings());
+                setFacilities(await getFacilities());
+            } catch (error) {
+                setError(error.message);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        loadData();
+    }, []);
+
+    if (loading) {
+        return <p>Indlæser dashboard...</p>;
+    }
+
+    if (error) {
+        return <p>{error}</p>;
+    }
+
+    return (
+      <div>
+        <h1>Dashboard</h1>
+        <StatCard title="Antal medlemmer" value={members.length} />
+        <StatCard title="Antal hold" value={teams.length} />
+        <StatCard title="Antal træninger" value={trainings.length} />
+        <UpcomingTrainings trainings={trainings} teams={teams} facilities={facilities} />
+      </div>
+    );
+  }
