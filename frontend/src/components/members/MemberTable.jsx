@@ -11,6 +11,7 @@ export default function MemberTable({ members }) {
                     <th>Køn</th>
                     <th>Fødselsdato</th>
                     <th>Sport</th>
+                    <th>Detaljer</th>
 
                 </tr>
             </thead>
