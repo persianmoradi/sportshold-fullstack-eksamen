@@ -1,13 +1,13 @@
 // MemberForm: form til både opret og rediger medlem
 import { useState } from "react";
 
-export default function MemberForm ({onSubmit, submitLabel, teams, sports}) {
+export default function MemberForm ({onSubmit, submitLabel, teams, sports, initialValues, isEdit = false}) {
 
 
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [birthDate, setBirthDate] = useState("");
-    const [gender,setGender] = useState("female");
+    const [name, setName] = useState(initialValues?.name ?? "");
+    const [email, setEmail] = useState(initialValues?.email ?? "");
+    const [birthDate, setBirthDate] = useState(initialValues?.birth_date ?? "");
+    const [gender,setGender] = useState(initialValues?.gender ?? "female");
     const [sportId, setSportId] = useState ("");
     const [teamId, setTeamId] = useState ("");
 
@@ -68,6 +68,9 @@ export default function MemberForm ({onSubmit, submitLabel, teams, sports}) {
                     <option value="male">Mand</option>
                 </select>
             </div>
+
+            {!isEdit && (
+            <>
              <div>
                 <label>Sport</label>
                 <select
@@ -82,6 +85,7 @@ export default function MemberForm ({onSubmit, submitLabel, teams, sports}) {
                     ))}
                </select>
             </div>
+
 
 
             <div>
@@ -99,7 +103,8 @@ export default function MemberForm ({onSubmit, submitLabel, teams, sports}) {
                     ))}
                </select>
             </div>
-            
+            </>
+            )}
             <button type="submit">{submitLabel}</button>
         </form>
     )

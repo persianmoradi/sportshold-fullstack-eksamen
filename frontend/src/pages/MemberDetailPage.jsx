@@ -1,16 +1,24 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router";
 import MemberInfo from "../components/members/MemberInfo.jsx";
 import { getMemberById } from "../api/memberApi.js";
 import { getTeamById, getTeams } from "../api/teamApi.js"; 
 import MemberTeams from "../components/members/MemberTeams.jsx";
 import { getCoaches } from "../api/coachApi.js";
+import ConfirmDialog from "../components/common/ConfirmDialog.jsx";
+import { deleteMember } from "../api/memberApi.js";   // ret den eksisterende import, så den også har deleteMember
+import { useParams, useNavigate, Link } from "react-router";
+
+
+
+
 
 export default function MemberDetailPage () {
     const [member, setMember] = useState (null);
     const {id} = useParams();
     const [teams, setTeams] = useState ([]);
     const [coaches, setCoaches] = useState ([]);
+    const [showConfirm, setShowConfirm] = useState(false)
+    const navigate = useNavigate();
 
 
     
@@ -19,12 +27,14 @@ export default function MemberDetailPage () {
         getTeams().then(data => setTeams (data));  
         getCoaches().then(data => setCoaches(data));
 
-
     }, [id]);
 
         
   
-
+    async function handleDelete() {
+        await deleteMember(id);
+        navigate("/members");
+    }
     if (!member) return <p>Henter...</p>;
 
     const memberTeams = teams.filter(team => team.member_ids.includes(member.id));
@@ -33,6 +43,18 @@ export default function MemberDetailPage () {
     <div>
         <MemberInfo member={member} />
         <MemberTeams teams={memberTeams} coaches={coaches} />
+        
+        <button onClick={() => setShowConfirm(true)}>Slet medlem</button>
+
+        {showConfirm && (
+        <ConfirmDialog 
+            message="Er du sikker på, at du vil slette medlemet?"
+            onConfirm={handleDelete}
+            onCancel={() => setShowConfirm(false)}
+        /> 
+        )}
+        
+        <Link to={`/members/${id}/edit`}>Rediger</Link>
 
     </div>
 )}
