@@ -13,28 +13,56 @@ async function checkTeamReferences(data, teamId) {
   }
 
   const coach = await coachRepository.getCoachByID(data.coach_id);
+
   if (!coach) {
     throw new HTTPError(404, 'Coach not found');
   }
+
   if (coach.sports_id !== data.sports_id) {
     throw new HTTPError(409, 'Coach does not belong to the team sport');
   }
 
-  // member_ids is optional: if it is not sent, the team keeps its members
+  // NYT: Henter eksisterende medlemmer, hvis holdet findes
+  const existingMemberIds = teamId
+    ? await teamRepository.getTeamMemberIDs(teamId)
+    : [];
+
   let memberIds = data.member_ids;
+
   if (memberIds === undefined) {
-    memberIds = await teamRepository.getTeamMemberIDs(teamId);
+    memberIds = existingMemberIds;
   }
 
+  // Kontrollerer holdets maksimale kapacitet
   if (memberIds.length > data.max_members) {
     throw new HTTPError(400, 'Too many members for this team');
   }
 
-  for (const memberId of memberIds) {
+  // NYT: Finder kun de medlemmer, der tilføjes
+  let membersToValidate = memberIds.filter(
+    memberId => !existingMemberIds.includes(memberId)
+  );
+
+  // NYT: Kontrollerer om holdets aldersgruppe eller køn ændres
+  if (teamId) {
+    const existingTeam = await teamRepository.getTeamByID(teamId);
+
+    if (
+      existingTeam.age_group !== data.age_group ||
+      existingTeam.gender !== data.gender
+    ) {
+      membersToValidate = memberIds;
+    }
+  }
+
+  // ÆNDRET: Validerer kun de relevante medlemmer
+  for (const memberId of membersToValidate) {
     const member = await memberRepository.getMemberByID(memberId);
+
     if (!member) {
       throw new HTTPError(404, `Member ${memberId} not found`);
     }
+
     checkMemberFitsTeam(member, data);
   }
 }
@@ -57,6 +85,43 @@ export async function getTeamByID(req, res) {
   }
   const memberIds = await teamRepository.getTeamMemberIDs(team.id);
   res.status(200).json(toTeamResponse(team, memberIds));
+}
+
+export async function getEligibleMembers(req, res) {
+  const team = await teamRepository.getTeamByID(req.params.id);
+
+  if (!team) {
+    throw new HTTPError(404, 'Team not found');
+  }
+
+  // Henter alle medlemmer i foreningen
+  const members = await memberRepository.getMembers();
+
+  // Henter ID'er på medlemmer, der allerede er på holdet
+  const memberIds = await teamRepository.getTeamMemberIDs(team.id);
+
+  // Filtrerer relevante medlemmer
+  const eligibleMembers = members.filter(member => {
+
+    // Medlemmet må ikke allerede være på holdet
+    if (memberIds.includes(member.id)) {
+      return false;
+    }
+
+    // Kontrollerer medlemmets alder og køn
+    try {
+      checkMemberFitsTeam(member, team);
+      return true;
+    } catch (error) {
+      if (error instanceof HTTPError) {
+        return false;
+      }
+
+      throw error;
+    }
+  });
+
+  res.status(200).json(eligibleMembers);
 }
 
 export async function createTeam(req, res) {
