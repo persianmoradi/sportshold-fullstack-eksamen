@@ -10,7 +10,7 @@ export default function MemberTeams ({teams, coaches}) {
                     const coach = coaches.find( c => c.id === team.coach_id);
                     return (
                     
-                  <li key={team.id}>{team.name} - Træner: {coach?.name}</li>
+                  <p key={team.id}>{team.name} - Træner: {coach?.name}</p>
             
                 )})}
 

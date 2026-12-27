@@ -7,7 +7,7 @@ import { getCoaches } from "../api/coachApi.js";
 import ConfirmDialog from "../components/common/ConfirmDialog.jsx";
 import { deleteMember } from "../api/memberApi.js";   // ret den eksisterende import, så den også har deleteMember
 import { useParams, useNavigate, Link } from "react-router";
-
+import ErrorMessage from "../components/common/ErrorMessage.jsx"
 
 
 
@@ -19,6 +19,7 @@ export default function MemberDetailPage () {
     const [coaches, setCoaches] = useState ([]);
     const [showConfirm, setShowConfirm] = useState(false)
     const navigate = useNavigate();
+    const [error, setError] = useState("");
 
 
     
@@ -32,8 +33,16 @@ export default function MemberDetailPage () {
         
   
     async function handleDelete() {
+        setError("");
+        setShowConfirm(false);
+
+        try {
         await deleteMember(id);
         navigate("/members");
+        } catch (error){
+            setError(error.message);
+        }
+    
     }
     if (!member) return <p>Henter...</p>;
 
@@ -41,6 +50,7 @@ export default function MemberDetailPage () {
 
     return (
     <div>
+        <ErrorMessage message={error} />
         <MemberInfo member={member} />
         <MemberTeams teams={memberTeams} coaches={coaches} />
         
@@ -53,7 +63,7 @@ export default function MemberDetailPage () {
             onCancel={() => setShowConfirm(false)}
         /> 
         )}
-        
+
         <Link to={`/members/${id}/edit`}>Rediger</Link>
 
     </div>

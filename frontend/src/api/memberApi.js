@@ -57,8 +57,9 @@ export async function deleteMember(id) {
     const response = await fetch (`${API_URL}/${id}`, {
         method: "DELETE"
     });
+    const data = await response.json();
 
     if (!response.ok) {
-        throw new Error("Could not delete member");
+        throw new Error(data.message);
     }
 }
