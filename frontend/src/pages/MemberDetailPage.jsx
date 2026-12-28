@@ -64,7 +64,7 @@ export default function MemberDetailPage () {
         /> 
         )}
 
-        <Link to={`/members/${id}/edit`}>Rediger</Link>
+        <Link className="button" to={`/members/${id}/edit`}>Rediger</Link>
 
     </div>
 )}

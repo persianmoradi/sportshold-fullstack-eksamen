@@ -138,7 +138,7 @@ export default function TeamDetailPage() {
 
             <h1>{team.name}</h1>
 
-            <Link to={`/teams/${id}/edit`}>Rediger hold</Link>
+            <Link className="button" to={`/teams/${id}/edit`}>Rediger hold</Link>
 
             <button onClick={handleDelete}>
                 Slet hold
