@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router";
-import MemberForm from "../components/members/MemberForm.jsx";
-import { getTeams } from "../api/teamApi.js";
-import { createMember } from "../api/memberApi.js";
-import ErrorMessage from "../components/common/ErrorMessage.jsx";
-import { getSports } from "../api/sportApi.js";
+import MemberForm from "../../components/members/MemberForm.jsx";
+import { getTeams } from "../../api/teamApi.js";
+import { createMember } from "../../api/memberApi.js";
+import ErrorMessage from "../../components/common/ErrorMessage.jsx";
+import { getSports } from "../../api/sportApi.js";
 import { Link } from "react-router";
 
 

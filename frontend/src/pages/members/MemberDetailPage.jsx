@@ -1,13 +1,13 @@
 import { useState, useEffect } from "react";
-import MemberInfo from "../components/members/MemberInfo.jsx";
-import { getMemberById } from "../api/memberApi.js";
-import { getTeams } from "../api/teamApi.js"; 
-import MemberTeams from "../components/members/MemberTeams.jsx";
-import { getCoaches } from "../api/coachApi.js";
-import ConfirmDialog from "../components/common/ConfirmDialog.jsx";
-import { deleteMember } from "../api/memberApi.js"; 
+import MemberInfo from "../../components/members/MemberInfo.jsx";
+import { getMemberById } from "../../api/memberApi.js";
+import { getTeams } from "../../api/teamApi.js"; 
+import MemberTeams from "../../components/members/MemberTeams.jsx";
+import { getCoaches } from "../../api/coachApi.js";
+import ConfirmDialog from "../../components/common/ConfirmDialog.jsx";
+import { deleteMember } from "../../api/memberApi.js"; 
 import { useParams, useNavigate, Link } from "react-router";
-import ErrorMessage from "../components/common/ErrorMessage.jsx"
+import ErrorMessage from "../../components/common/ErrorMessage.jsx"
 
 
 

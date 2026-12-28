@@ -1,9 +1,9 @@
  // hvad læser id'et fra adressen?
 import { useState, useEffect } from "react";
-import MemberForm from "../components/members/MemberForm.jsx";
+import MemberForm from "../../components/members/MemberForm.jsx";
 import { useParams, useNavigate } from "react-router";
-import { getMemberById, updateMember } from "../api/memberApi.js";
-import ErrorMessage from "../components/common/ErrorMessage.jsx";
+import { getMemberById, updateMember } from "../../api/memberApi.js";
+import ErrorMessage from "../../components/common/ErrorMessage.jsx";
 
 
 

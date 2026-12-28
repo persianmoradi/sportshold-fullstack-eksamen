@@ -1,11 +1,11 @@
 
 import { useState, useEffect } from "react";
-import ErrorMessage from "../components/common/ErrorMessage.jsx";
+import ErrorMessage from "../../components/common/ErrorMessage.jsx";
 import { useNavigate, Link } from "react-router";
-import { createTraining } from "../api/trainingApi.js";
-import { getTeams } from "../api/teamApi.js";
-import { getFacilities } from "../api/facilityApi.js";
-import TrainingForm from "../components/trainings/TrainingForm.jsx";
+import { createTraining } from "../../api/trainingApi.js";
+import { getTeams } from "../../api/teamApi.js";
+import { getFacilities } from "../../api/facilityApi.js";
+import TrainingForm from "../../components/trainings/TrainingForm.jsx";
 
 export default function CreateTrainingPage() {
     const navigate = useNavigate();

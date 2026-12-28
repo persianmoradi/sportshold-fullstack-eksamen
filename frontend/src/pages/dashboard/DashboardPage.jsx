@@ -1,11 +1,11 @@
 import { useState, useEffect } from "react";
-import ErrorMessage from "../components/common/ErrorMessage.jsx";
-import StatCard from "../components/dashboard/StatCard.jsx";
-import UpcomingTrainings from "../components/dashboard/UpcomingTrainings.jsx";
-import { getTeams } from "../api/teamApi.js";
-import { getMembers } from "../api/memberApi.js";
-import { getTrainings } from "../api/trainingApi.js";
-import { getFacilities } from "../api/facilityApi.js";
+import ErrorMessage from "../../components/common/ErrorMessage.jsx";
+import StatCard from "../../components/dashboard/StatCard.jsx";
+import UpcomingTrainings from "../../components/dashboard/UpcomingTrainings.jsx";
+import { getTeams } from "../../api/teamApi.js";
+import { getMembers } from "../../api/memberApi.js";
+import { getTrainings } from "../../api/trainingApi.js";
+import { getFacilities } from "../../api/facilityApi.js";
 
 export default function DashboardPage() {
     const [teams, setTeams] = useState([]);

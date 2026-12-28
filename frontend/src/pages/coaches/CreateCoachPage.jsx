@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router";
-import CoachForm from "../components/coaches/CoachForm.jsx";
-import ErrorMessage from "../components/common/ErrorMessage.jsx";
-import { createCoach } from "../api/coachApi.js";
-import { getSports } from "../api/sportApi.js";
+import CoachForm from "../../components/coaches/CoachForm.jsx";
+import ErrorMessage from "../../components/common/ErrorMessage.jsx";
+import { createCoach } from "../../api/coachApi.js";
+import { getSports } from "../../api/sportApi.js";
 
 export default function CreateCoachPage() {
     const navigate = useNavigate();
