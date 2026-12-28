@@ -69,6 +69,11 @@ export async function getTeamMembers(id) {
     return members.filter(member => team.member_ids.includes(member.id));
 }
 
+//Nyt i forhold til memberRules for hvillke medlemmer som kommer i dropdown menuen
+export async function getEligibleMembers(id) {
+    return request(`${API_URL}/${id}/eligible-members`);
+}
+
 export async function addMemberToTeam(teamId, memberId) {
     const team = await request(`${API_URL}/${teamId}`);
 

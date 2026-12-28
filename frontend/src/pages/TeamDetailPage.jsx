@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router";
-import { getMembers } from "../api/memberApi.js";
+
+//Import af getMembers er fjernet
+
 import TeamInfo from "../components/teams/TeamInfo.jsx";
 import TeamMemberList from "../components/teams/TeamMemberList.jsx";
 import AddMemberToTeam from "../components/teams/AddMemberToTeam.jsx";
@@ -11,7 +13,8 @@ import {
     getTeamMembers,
     deleteTeam,
     addMemberToTeam,
-    removeMemberFromTeam
+    removeMemberFromTeam,
+    getEligibleMembers // NYT: Henter relevante medlemmer
 } from "../api/teamApi.js";
 
 export default function TeamDetailPage() {
@@ -21,7 +24,8 @@ export default function TeamDetailPage() {
     const [team, setTeam] = useState(null);
     const [members, setMembers] = useState([]);
 
-    const [allMembers, setAllMembers] = useState([]);
+    // ÆNDRET: Indeholder kun relevante medlemmer
+    const [availableMembers, setAvailableMembers] = useState([]);
 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -36,11 +40,15 @@ export default function TeamDetailPage() {
                 const teamData = await getTeamById(id);
                 const memberData = await getTeamMembers(id);
 
-                const allMemberData = await getMembers();
+                // NYT: Henter filtrerede medlemmer fra backenden
+                const eligibleMembers = await getEligibleMembers(id);
 
                 setTeam(teamData);
                 setMembers(memberData);
-                setAllMembers(allMemberData);
+
+                // NYT: Gemmer relevante medlemmer i state
+                setAvailableMembers(eligibleMembers);
+
             } catch (error) {
                 setError(error.message);
             } finally {
@@ -51,11 +59,7 @@ export default function TeamDetailPage() {
         loadTeam();
     }, [id]);
 
-    const availableMembers = allMembers.filter(
-        member => !members.some(
-            teamMember => teamMember.id === member.id
-        )
-    );
+    // filter-funktion er fjernet, da filtreringen nu håndteres i backenden.
 
     async function handleAddMember(memberId) {
         setError(null);
@@ -65,6 +69,10 @@ export default function TeamDetailPage() {
 
             const updatedMembers = await getTeamMembers(id);
             setMembers(updatedMembers);
+
+            // NYT: Opdaterer dropdown efter tilføjelse
+            const eligibleMembers = await getEligibleMembers(id);
+            setAvailableMembers(eligibleMembers);
 
             return true;
         } catch (error) {
@@ -89,6 +97,11 @@ export default function TeamDetailPage() {
 
             const updatedMembers = await getTeamMembers(id);
             setMembers(updatedMembers);
+
+            // NYT: Opdaterer dropdown efter fjernelse
+            const eligibleMembers = await getEligibleMembers(id);
+            setAvailableMembers(eligibleMembers);
+
         } catch (error) {
             setError(error.message);
         }
@@ -138,13 +151,12 @@ export default function TeamDetailPage() {
                 memberCount={members.length}
             />
 
-            {/* Erstatter den tidligere tabel */}
             <TeamMemberList
                 members={members}
                 onRemove={handleRemoveMember}
             />
 
-            {/* Formular til tilføjelse af medlemmer */}
+            {/* Formular til tilføjelse af relevante medlemmer */}
             <AddMemberToTeam
                 availableMembers={availableMembers}
                 onAdd={handleAddMember}

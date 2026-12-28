@@ -9,6 +9,8 @@ import CreateMemberPage from "./pages/CreateMemberPage.jsx";
 import MembersPage from "./pages/MembersPage.jsx";
 import TrainingsPage from "./pages/TrainingsPage.jsx";
 import CreateTrainingPage from "./pages/CreateTrainingPage.jsx";
+import MemberDetailPage from "./pages/MemberDetailPage.jsx";
+import EditMemberPage from "./pages/EditMemberPage.jsx";
 
 export default function App() {
     return (
@@ -24,6 +26,8 @@ export default function App() {
                     <Route path="/members" element={<MembersPage />} />
                     <Route path="/trainings" element={<TrainingsPage />} />
                     <Route path="/trainings/create" element={<CreateTrainingPage />} />
+                    <Route path="/members/:id" element={<MemberDetailPage />} /> 
+                    <Route path="/members/:id/edit" element={<EditMemberPage />} />
                 </Route>
             </Routes>
         </BrowserRouter>
