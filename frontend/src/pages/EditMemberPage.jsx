@@ -38,7 +38,6 @@ export default function EditMemberPage () {
         <div>
             <h1>Rediger</h1>
             <ErrorMessage message={error}></ErrorMessage>
-            <p>{member.name}</p>
             <MemberForm
             initialValues={member}
             isEdit={true}
