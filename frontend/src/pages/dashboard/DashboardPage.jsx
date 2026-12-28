@@ -6,12 +6,14 @@ import { getTeams } from "../../api/teamApi.js";
 import { getMembers } from "../../api/memberApi.js";
 import { getTrainings } from "../../api/trainingApi.js";
 import { getFacilities } from "../../api/facilityApi.js";
+import { getCoaches } from "../../api/coachApi.js";
 
 export default function DashboardPage() {
     const [teams, setTeams] = useState([]);
     const [members, setMembers] = useState([]);
     const [trainings, setTrainings] = useState([]);
     const [facilities, setFacilities] = useState([]);
+    const [coaches, setCoaches] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
 
@@ -22,6 +24,7 @@ export default function DashboardPage() {
                 setMembers(await getMembers());
                 setTrainings(await getTrainings());
                 setFacilities(await getFacilities());
+                setCoaches(await getCoaches());
             } catch (error) {
                 setError(error.message);
             } finally {
@@ -46,7 +49,7 @@ export default function DashboardPage() {
         <div className="stat-grid">
           <StatCard title="Antal medlemmer" value={members.length} />
           <StatCard title="Antal hold" value={teams.length} />
-          <StatCard title="Antal træninger" value={trainings.length} />
+          <StatCard title="Antal trænere" value={coaches.length} />
         </div>
         <UpcomingTrainings trainings={trainings} teams={teams} facilities={facilities} />
       </div>
