@@ -10,11 +10,10 @@ export default function MembersPage() {
     const [search, setSearch] = useState("");
 
 
-
-    const filteredMembers = members.filter(member => 
-    member.name.toLowerCase().includes(search.toLowerCase()))
-
- 
+const filteredMembers = members.filter(member => {
+    const alt = `${member.name} ${member.email} ${member.gender} ${member.birth_date} ${member.sports.join(" ")}`.toLowerCase();
+    return alt.includes(search.toLowerCase());
+});
 
     useEffect(() => {
         getMembers().then(data => setMembers(data));

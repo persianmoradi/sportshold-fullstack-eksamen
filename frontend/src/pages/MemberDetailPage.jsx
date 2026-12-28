@@ -5,7 +5,7 @@ import { getTeams } from "../api/teamApi.js";
 import MemberTeams from "../components/members/MemberTeams.jsx";
 import { getCoaches } from "../api/coachApi.js";
 import ConfirmDialog from "../components/common/ConfirmDialog.jsx";
-import { deleteMember } from "../api/memberApi.js";   // ret den eksisterende import, så den også har deleteMember
+import { deleteMember } from "../api/memberApi.js"; 
 import { useParams, useNavigate, Link } from "react-router";
 import ErrorMessage from "../components/common/ErrorMessage.jsx"
 

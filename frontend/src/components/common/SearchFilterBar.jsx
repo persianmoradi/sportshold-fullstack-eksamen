@@ -1,5 +1,5 @@
 // SearchFilterBar: søgefelt + filtre (fx sport, køn)
-export default function SearchFilterBar({search, onSearchChange, placeholder = "Søg efter navn..." }) {
+export default function SearchFilterBar({search, onSearchChange, placeholder = "Søg..." }) {
     return (
         <div>
             <input
