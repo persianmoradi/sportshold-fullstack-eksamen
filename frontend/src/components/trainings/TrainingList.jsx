@@ -1,4 +1,6 @@
-export default function TrainingList({ trainings, teams, facilities, onDelete }) {
+import { Link } from "react-router";
+
+export default function TrainingList({ trainings, teams, facilities }) {
     
     return (
         <table>
@@ -8,7 +10,7 @@ export default function TrainingList({ trainings, teams, facilities, onDelete })
                     <th>Sted</th>
                     <th>Start</th>
                     <th>Slut</th>
-                    <th>Håndtering</th>
+                    <th></th>
                 </tr>
             </thead>
 
@@ -26,7 +28,7 @@ export default function TrainingList({ trainings, teams, facilities, onDelete })
                         <td>{new Date(training.ends_at).toLocaleString("da-DK")}</td>
                         
                         <td>
-                            <button onClick={() => onDelete(training.id)}>Slet</button>
+                            <Link className="button" to={`/trainings/${training.id}`}>Se mere</Link>
                         </td>
                     </tr>
                     );

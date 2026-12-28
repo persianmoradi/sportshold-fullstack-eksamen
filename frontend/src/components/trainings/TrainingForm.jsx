@@ -1,11 +1,11 @@
 // TrainingForm: opret/rediger træning (hold, anlæg, tid)
   import { useState } from "react";
 
-export default function TrainingForm({ teams, facilities, onSubmit }) {
-    const [teamId, setTeamId] = useState("");
-    const [facilityId, setFacilityId] = useState("");
-    const [startsAt, setStartsAt] = useState("");
-    const [endsAt, setEndsAt] = useState("");
+export default function TrainingForm({ teams, facilities, onSubmit, initialValues, submitLabel = "Opret træning" }) {
+    const [teamId, setTeamId] = useState(initialValues?.team_id ?? "");
+    const [facilityId, setFacilityId] = useState(initialValues?.facility_id ?? "");
+    const [startsAt, setStartsAt] = useState(initialValues?.starts_at.slice(0, 16) ?? "");
+    const [endsAt, setEndsAt] = useState(initialValues?.ends_at.slice(0, 16) ?? "");
 
 function handleSubmit(event) {
     event.preventDefault();
@@ -54,7 +54,7 @@ return (
             <input type="datetime-local" value={endsAt} onChange={event => setEndsAt(event.target.value)} required />
         </div>
 
-        <button type="submit">Opret træning</button>
+        <button type="submit">{submitLabel}</button>
     </form>
 );
 }

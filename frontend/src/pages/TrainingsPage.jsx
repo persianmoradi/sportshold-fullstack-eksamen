@@ -1,7 +1,7 @@
 // TrainingsPage: oversigt + opret træning
 import { useState, useEffect } from "react";
 import ErrorMessage from "../components/common/ErrorMessage.jsx";
-import { getTrainings, deleteTraining } from "../api/trainingApi.js";
+import { getTrainings } from "../api/trainingApi.js";
 import { getTeams } from "../api/teamApi.js";
 import { getFacilities } from "../api/facilityApi.js";
 import { Link } from "react-router";
@@ -33,23 +33,6 @@ export default function TrainingsPage() {
         loadTrainings();
     }, []);
 
-    async function handleDelete(id) {
-            const confirmed = window.confirm(
-                "Er du sikker på, at du vil slette denne træning?"
-            );
-    
-            if (!confirmed) {
-                return;
-            }
-    
-            try {
-                await deleteTraining(id);
-                setTrainings(trainings.filter(training => training.id !== id));
-            } catch (error) {
-                setError(error.message);
-            }
-        }
-
     if (loading) {
         return <p>Indlæser træninger</p>;
     }
@@ -76,7 +59,6 @@ export default function TrainingsPage() {
                 trainings={filteredTrainings}
                 teams={teams}
                 facilities={facilities}
-                onDelete={handleDelete}
             />
         </div>
     );
