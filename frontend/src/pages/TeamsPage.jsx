@@ -36,7 +36,7 @@ export default function TeamsPage() {
         <div>
             <h1>Holdoversigt</h1>
     
-            <Link to="/teams/create">Opret nyt hold</Link>
+            <Link className="button" to="/teams/create">Opret nyt hold</Link>
     
             <TeamList teams={teams} />
         </div>

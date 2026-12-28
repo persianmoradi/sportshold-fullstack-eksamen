@@ -4,7 +4,7 @@ import TeamCard from "./TeamCard.jsx";
 
 export default function TeamList({ teams }) {
     return (
-        <div>
+        <div className="team-grid">
             {teams.map(team => (
                 <TeamCard
                     key={team.id}

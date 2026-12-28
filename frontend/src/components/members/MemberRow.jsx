@@ -13,7 +13,7 @@ export default function MemberRow({ member }) {
             <td>{member.gender}</td>
             <td>{member.birth_date}</td>
             <td>{member.sports.join(", ")}</td>
-            <td><Link to={`/members/${member.id}`}>Se mere</Link> </td>
+            <td><Link className="button" to={`/members/${member.id}`}>Se mere</Link> </td>
         </tr>
     );
 }

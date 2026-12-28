@@ -22,7 +22,7 @@ const filteredMembers = members.filter(member => {
     return (
         <div>
             <h1>Medlemmer</h1>
-            <Link to="/members/create">Opret nyt medlem</Link>
+            <Link className="button" to="/members/create">Opret nyt medlem</Link>
             <SearchFilterBar search={search} onSearchChange={setSearch} />
             <MemberTable members={filteredMembers} />
         </div>

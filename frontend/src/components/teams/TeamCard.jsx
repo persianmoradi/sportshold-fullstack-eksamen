@@ -4,7 +4,7 @@ import CapacityBar from "./CapacityBar.jsx";
 
 export default function TeamCard({ team, memberCount }) {
     return (
-        <div>
+        <div className="card">
             <h2>{team.name}</h2>
 
             <p>Sportsgren: {team.sport_name}</p>
@@ -17,7 +17,7 @@ export default function TeamCard({ team, memberCount }) {
                 maxMembers={team.max_members}
             />
 
-            <Link to={`/teams/${team.id}`}>
+            <Link className="button" to={`/teams/${team.id}`}>
                 Se hold
             </Link>
         </div>

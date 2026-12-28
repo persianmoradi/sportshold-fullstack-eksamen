@@ -67,7 +67,7 @@ export default function TrainingsPage() {
         <div>
             <h1>Træningsoversigt</h1>
     
-            <Link to="/trainings/create">Opret ny træning</Link>
+            <Link className="button" to="/trainings/create">Opret ny træning</Link>
 
             <SearchFilterBar search={search} onSearchChange={setSearch} placeholder="Søg efter hold..." />
 
