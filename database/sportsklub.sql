@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict z3iO38TBFBwQeFJxKTerqvrRITZGxpBeIysRVgwgQFmYhkr6vZ02IQwgajnyiJB
+\restrict GmUPOQS9OOi1DSDOnvZe1ML3AWOydYcjsrtqZ5L2jd2YRAn1zEq2fxe0SjFEzUj
 
 -- Dumped from database version 18.7 (Postgres.app)
 -- Dumped by pg_dump version 19.0 (Postgres.app)
@@ -834,6 +834,52 @@ COPY public.team_members (team_id, member_id) FROM stdin;
 50	174
 50	180
 50	166
+51	70
+51	71
+51	20
+51	23
+51	16
+51	31
+52	78
+52	110
+52	99
+52	77
+52	84
+52	112
+52	79
+52	83
+53	110
+53	113
+53	84
+53	86
+53	79
+53	101
+53	83
+53	78
+53	77
+54	172
+54	177
+54	136
+54	142
+54	128
+54	174
+54	127
+54	143
+54	146
+54	126
+55	107
+55	109
+55	141
+55	105
+56	91
+56	56
+56	51
+56	90
+56	48
+56	60
+56	59
+56	80
+56	55
 \.
 
 
@@ -892,6 +938,12 @@ COPY public.teams (id, name, sports_id, coach_id, gender, age_group, max_members
 48	U10 mix	6	44	mixed	U10	18
 49	U16 piger	7	47	female	U16	10
 50	Veteran mix	7	48	mixed	Veteran	10
+51	U12 mix	7	49	mixed	U12	10
+52	U16 mix	4	39	mixed	U16	14
+53	U16 drenge	2	26	male	U16	16
+54	Senior damer	6	45	female	Senior	18
+55	U18 piger	2	32	female	U18	16
+56	U14 piger	3	36	female	U14	15
 \.
 
 
@@ -1161,6 +1213,23 @@ COPY public.trainings (id, team_id, starts_at, ends_at, facility_id) FROM stdin;
 259	50	2027-01-01 16:00:00	2027-01-01 17:00:00	8
 260	50	2027-01-05 15:00:00	2027-01-05 16:30:00	8
 261	50	2027-01-09 20:00:00	2027-01-09 21:00:00	8
+262	51	2027-01-01 16:00:00	2027-01-01 17:00:00	9
+263	51	2027-01-05 18:00:00	2027-01-05 19:30:00	9
+264	51	2027-01-09 19:00:00	2027-01-09 20:00:00	8
+265	52	2027-01-02 18:30:00	2027-01-02 20:00:00	6
+266	52	2027-01-06 15:00:00	2027-01-06 16:00:00	4
+267	52	2027-01-10 15:00:00	2027-01-10 16:30:00	6
+268	53	2027-01-03 20:00:00	2027-01-03 21:00:00	4
+269	53	2027-01-07 16:00:00	2027-01-07 17:30:00	4
+270	53	2027-01-11 15:00:00	2027-01-11 16:00:00	4
+271	54	2027-01-01 17:30:00	2027-01-01 19:00:00	7
+272	54	2027-01-05 15:00:00	2027-01-05 16:00:00	7
+273	54	2027-01-09 19:30:00	2027-01-09 21:00:00	7
+274	55	2027-01-02 19:00:00	2027-01-02 20:00:00	5
+275	55	2027-01-10 16:00:00	2027-01-10 17:00:00	4
+276	56	2027-01-03 15:00:00	2027-01-03 16:30:00	5
+277	56	2027-01-07 15:00:00	2027-01-07 16:00:00	6
+278	56	2027-01-11 15:00:00	2027-01-11 16:30:00	6
 \.
 
 
@@ -1196,14 +1265,14 @@ SELECT pg_catalog.setval('public.sports_id_seq', 7, true);
 -- Name: teams_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.teams_id_seq', 50, true);
+SELECT pg_catalog.setval('public.teams_id_seq', 56, true);
 
 
 --
 -- Name: trainings_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.trainings_id_seq', 261, true);
+SELECT pg_catalog.setval('public.trainings_id_seq', 278, true);
 
 
 --
@@ -1344,5 +1413,5 @@ ALTER TABLE ONLY public.trainings
 -- PostgreSQL database dump complete
 --
 
-\unrestrict z3iO38TBFBwQeFJxKTerqvrRITZGxpBeIysRVgwgQFmYhkr6vZ02IQwgajnyiJB
+\unrestrict GmUPOQS9OOi1DSDOnvZe1ML3AWOydYcjsrtqZ5L2jd2YRAn1zEq2fxe0SjFEzUj
 
