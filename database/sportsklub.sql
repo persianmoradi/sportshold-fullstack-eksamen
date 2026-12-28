@@ -2,7 +2,7 @@
 -- PostgreSQL database dump
 --
 
-\restrict lqeUvqyEEcfxhRpCvyNMwM9L6g0aDDHyJ5qUfwdMt8qQydDO8ThRyCrhayTNvkG
+\restrict 3mNEu5dg5b7scCM1AGLr8hOhJUQqqc0cIGBJsEnZLd4iWV2gzLoF4yNTygfg58x
 
 -- Dumped from database version 18.7 (Postgres.app)
 -- Dumped by pg_dump version 19.0 (Postgres.app)
@@ -222,6 +222,30 @@ COPY public.coaches (id, name, sports_id) FROM stdin;
 24	Katrine Skov	7
 25	Henrik Friis	7
 26	Persian	2
+27	Lars Vestergaard	1
+28	Camilla Brandt	1
+29	Rasmus Holm	1
+30	Sofie Winther	2
+31	Anders Kjær	2
+32	Maria Bech	2
+33	Henrik Dalgaard	2
+34	Thomas Krogh	3
+35	Louise Fabricius	3
+36	Jonas Mørch	3
+37	Pernille Lindberg	3
+38	Mikkel Skov	4
+39	Ida Rosenberg	4
+40	Daniel Thygesen	4
+41	Katrine Ravn	5
+42	Søren Hedegaard	5
+43	Emilie Bonde	5
+44	Peter Nørgaard	6
+45	Anne Thorsen	6
+46	Martin Friis	6
+47	Julie Kragh	7
+48	Niklas Aagaard	7
+49	Birgitte Rask	7
+50	Morten Juhl	7
 \.
 
 
@@ -710,6 +734,106 @@ COPY public.team_members (team_id, member_id) FROM stdin;
 24	181
 24	182
 19	185
+39	94
+39	106
+39	108
+39	89
+39	76
+39	93
+39	99
+39	96
+40	129
+40	134
+40	172
+40	155
+40	126
+40	179
+40	154
+40	181
+40	174
+40	153
+40	119
+40	173
+40	127
+41	60
+41	92
+41	56
+41	54
+41	80
+41	91
+41	53
+41	90
+41	58
+42	167
+42	161
+42	178
+42	164
+42	176
+42	162
+42	165
+42	168
+42	166
+43	22
+43	30
+43	15
+43	57
+43	20
+43	40
+43	66
+43	75
+43	39
+44	103
+44	114
+44	102
+44	115
+44	116
+44	111
+44	117
+44	104
+45	146
+45	167
+45	158
+45	173
+45	151
+45	185
+45	141
+45	174
+46	63
+46	98
+46	88
+46	44
+46	97
+46	60
+46	80
+47	118
+47	152
+47	185
+47	167
+47	169
+47	151
+47	157
+48	13
+48	9
+48	37
+48	29
+48	35
+48	11
+48	24
+48	12
+48	21
+48	8
+49	93
+49	96
+49	94
+49	106
+49	108
+49	89
+50	162
+50	167
+50	175
+50	174
+50	180
+50	166
 \.
 
 
@@ -756,6 +880,18 @@ COPY public.teams (id, name, sports_id, coach_id, gender, age_group, max_members
 1	U10 mix	1	1	mixed	U10	25
 6	U16 drenge	1	6	male	U16	25
 21	U16 piger	4	14	female	U16	14
+39	U16 mix	1	27	mixed	U16	20
+40	Senior damer	1	28	female	Senior	22
+41	U14 piger	2	30	female	U14	16
+42	Veteran herrer	2	31	male	Veteran	16
+43	U12 mix	3	34	mixed	U12	15
+44	U18 drenge	3	35	male	U18	15
+45	Senior mix	4	38	mixed	Senior	14
+46	U14 mix	5	41	mixed	U14	12
+47	Senior herrer	5	42	male	Senior	12
+48	U10 mix	6	44	mixed	U10	18
+49	U16 piger	7	47	female	U16	10
+50	Veteran mix	7	48	mixed	Veteran	10
 \.
 
 
@@ -992,6 +1128,39 @@ COPY public.trainings (id, team_id, starts_at, ends_at, facility_id) FROM stdin;
 226	35	2027-01-06 17:30:00	2027-01-06 18:30:00	8
 227	35	2027-01-11 17:30:00	2027-01-11 18:30:00	8
 228	35	2027-01-13 17:30:00	2027-01-13 18:30:00	8
+229	39	2027-01-02 17:00:00	2027-01-02 18:30:00	1
+230	39	2027-01-06 17:00:00	2027-01-06 18:30:00	2
+231	39	2027-01-10 17:00:00	2027-01-10 18:30:00	1
+232	40	2026-12-30 17:00:00	2026-12-30 18:30:00	1
+233	40	2027-01-03 17:00:00	2027-01-03 18:30:00	1
+234	40	2027-01-07 17:00:00	2027-01-07 18:30:00	3
+235	41	2026-12-31 17:00:00	2026-12-31 18:30:00	4
+236	41	2027-01-08 17:00:00	2027-01-08 18:30:00	4
+237	42	2027-01-01 17:00:00	2027-01-01 18:30:00	4
+238	42	2027-01-05 15:30:00	2027-01-05 17:00:00	4
+239	42	2027-01-09 17:00:00	2027-01-09 18:30:00	4
+240	43	2027-01-02 17:00:00	2027-01-02 18:30:00	5
+241	43	2027-01-06 15:30:00	2027-01-06 17:00:00	6
+242	43	2027-01-10 17:00:00	2027-01-10 18:30:00	5
+243	44	2026-12-30 17:00:00	2026-12-30 18:30:00	5
+244	44	2027-01-03 17:00:00	2027-01-03 18:30:00	5
+245	44	2027-01-07 15:30:00	2027-01-07 17:00:00	5
+246	45	2026-12-31 17:00:00	2026-12-31 18:30:00	6
+247	45	2027-01-04 15:30:00	2027-01-04 17:00:00	6
+248	45	2027-01-08 17:00:00	2027-01-08 18:30:00	6
+249	46	2027-01-01 17:00:00	2027-01-01 18:30:00	5
+250	46	2027-01-05 15:30:00	2027-01-05 17:00:00	5
+251	46	2027-01-09 17:00:00	2027-01-09 18:30:00	5
+252	47	2027-01-02 17:00:00	2027-01-02 18:30:00	4
+253	47	2027-01-10 17:00:00	2027-01-10 18:30:00	4
+254	48	2026-12-30 17:00:00	2026-12-30 18:30:00	7
+255	48	2027-01-03 17:00:00	2027-01-03 18:30:00	7
+256	49	2026-12-31 17:00:00	2026-12-31 18:30:00	8
+257	49	2027-01-04 17:00:00	2027-01-04 18:30:00	9
+258	49	2027-01-08 17:00:00	2027-01-08 18:30:00	8
+259	50	2027-01-01 17:00:00	2027-01-01 18:30:00	8
+260	50	2027-01-05 17:00:00	2027-01-05 18:30:00	8
+261	50	2027-01-09 17:00:00	2027-01-09 18:30:00	8
 \.
 
 
@@ -999,7 +1168,7 @@ COPY public.trainings (id, team_id, starts_at, ends_at, facility_id) FROM stdin;
 -- Name: coaches_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.coaches_id_seq', 26, true);
+SELECT pg_catalog.setval('public.coaches_id_seq', 50, true);
 
 
 --
@@ -1027,14 +1196,14 @@ SELECT pg_catalog.setval('public.sports_id_seq', 7, true);
 -- Name: teams_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.teams_id_seq', 38, true);
+SELECT pg_catalog.setval('public.teams_id_seq', 50, true);
 
 
 --
 -- Name: trainings_id_seq; Type: SEQUENCE SET; Schema: public; Owner: -
 --
 
-SELECT pg_catalog.setval('public.trainings_id_seq', 228, true);
+SELECT pg_catalog.setval('public.trainings_id_seq', 261, true);
 
 
 --
@@ -1175,5 +1344,5 @@ ALTER TABLE ONLY public.trainings
 -- PostgreSQL database dump complete
 --
 
-\unrestrict lqeUvqyEEcfxhRpCvyNMwM9L6g0aDDHyJ5qUfwdMt8qQydDO8ThRyCrhayTNvkG
+\unrestrict 3mNEu5dg5b7scCM1AGLr8hOhJUQqqc0cIGBJsEnZLd4iWV2gzLoF4yNTygfg58x
 
