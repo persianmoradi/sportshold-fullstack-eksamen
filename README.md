@@ -1,19 +1,20 @@
-Overordnet oversigt 
+# Overordnet oversigt 
 Liste over alle gruppemedlemmer – med fulde navn og github brugernavn 
-Frederik Engel Melin Melgaard Madsen 
 
-Dayan Abdullahpour Vafai 
+## Frederik Engel Melin Melgaard Madsen 
 
-Persian Moradi 
+## Dayan Abdullahpour Vafai 
 
-Projektets navn – og en meget kort beskrivelse af projekttypen (fx bookingsystem) 
-Navn: Sportsklub, 
+## Persian Moradi 
 
-Projekttype: CRM-system  
+### Projektets navn 
+#### Sportsklub 
+
+#### Projekttype: CRM-system  
 
 Screenshot af den kørende frontend.
 
-## Frontend
+# Frontend
 
 ![Screenshotaffrontend](./docs/images/frontend.png)
 
@@ -22,8 +23,10 @@ Vores sportsklub er et CRM-system bygget og designet til en sportsklub der har f
 
 Brugerscenariet er f.eks. at der i sportsklubben skal oprettes et nyt hold da u10 piger fodboldholdet allerede er fyldt, men grunden efterspørgslen på u10 piger fodbold er steget markant, skal klubben nu oprette et nyt u10 piger fodboldhold (2), hvor de både skal kunne oprette medlemmer, tilføje medlemmer eller flytte medlemmer dertil. 
 
-Frontend 
-Beskrivelse af hvordan man kan få en lokal udgave af frontenden til at udvikle på – connecte den til backenden, og få den op at køre. 
+
+## Beskrivelse af hvordan man kan få en lokal udgave af frontenden til at udvikle på – connecte den til backenden, og få den op at køre.
+
+
 Når github repositoriet bliver clonet/downloadet ned og åbent i VS-code skal der køres: 
 
 cd frontend 
@@ -31,78 +34,44 @@ npm install
 npm run dev (for at kører serveren) 
 Åbn adressen Vite skriver, typisk http://localhost:5173. Frontend kalder http://localhost:3000, så backend skal køre først. 
 
-Oversigt over komponenter – komponenthierarki. 
-Komponenthieraki 
-
-Frontend 
-
- src 
-
-  components 
-
-   common 
-
-    ConfirmDialog.jsx 
-
-    ErrorMessage.jsx 
-
-    LoadingSpinner.css 
-
-    LoadingSpinner.jsx 
-
-    SearchFilterBar.jsx 
-
-    Select.jsx 
-
-    SuccessMessage.jsx 
-
-   dashboard 
-
-    StatCard.jsx 
-
-    UpcommingTrainings.jsx 
-
-   layout 
-
-    Layout.jsx 
-
-    Navbar.jsx 
-
-   members 
-
-    MemberForm.jsx 
-
-    MemberInfo.jsx 
-
-    MemberRow.jsx 
-
-    MemberTable.jsx 
-
-    MemberTeams.jsx 
-
-   teams 
-
-    AddMemberToTeam.jsx 
-
-    CapacityBar.jsx 
-
-    TeamCard.jsx 
-
-    TeamForm.jsx 
-
-    TeamInfo.jsx 
-
-    TeamList.jsx 
-
-    TeamMemberList.jsx 
-
-   trainings 
-
-    TrainingForm.jsx 
-
-    TrainingList.jsx 
-
-Wireframes over alle sider / komponenter. 
+ 
+## Komponenthieraki 
+```
+frontend/
+── src/
+    ── components/
+        ── common/
+            ── ConfirmDialog.jsx
+            ── ErrorMessage.jsx
+            ── LoadingSpinner.css
+            ── LoadingSpinner.jsx
+            ── SearchFilterBar.jsx
+            ── Select.jsx
+            ── SuccessMessage.jsx
+        ── dashboard/
+            ── StatCard.jsx
+            ── UpcommingTrainings.jsx
+        ── layout/
+            ── Layout.jsx
+            ── Navbar.jsx
+        ── members/
+            ── MemberForm.jsx
+            ── MemberInfo.jsx
+            ── MemberRow.jsx
+            ── MemberTable.jsx
+            ── MemberTeams.jsx
+        ── teams/
+            ── AddMemberToTeam.jsx
+            ── CapacityBar.jsx
+            ── TeamCard.jsx
+            ── TeamForm.jsx
+            ── TeamInfo.jsx
+            ── TeamList.jsx
+            ── TeamMemberList.jsx
+        ── trainings/
+            ── TrainingForm.jsx
+            ── TrainingList.jsx
+```
 ## Wireframes
 
 Wireframes er udarbejdet for at visualisere applikationens
@@ -152,9 +121,10 @@ brugergrænseflade, navigation og funktionalitet inden implementeringen.
 
 ![Komponenter](./docs/wireframes/komponenter.jpg)
 
-Pseudokode 
-Backend 
-Beskrivelse af hvordan man kan få en lokal udgave af backenden til at udvikle på connecte den til databasen, og få den op at køre.  Herunder, beskrivelse af hvad. env filen skal indeholde 
+ 
+# Backend 
+## Beskrivelse af hvordan man kan få en lokal udgave af backenden til at udvikle på connecte den til databasen, og få den op at køre.  Herunder, beskrivelse af hvad. env filen skal indeholde 
+
 Når github repositoriet bliver clonet/downloadet ned og åbent i VS-code skal der køres: 
 
 cd backend 
@@ -168,6 +138,9 @@ Backenden er et REST API i Node.js, opdelt i lag:
 
 Route → Controller → Repository → Database 
 
+
+## Arkitektur 
+
 Routes: definerer endpoints 
 Controllers: håndterer request og response 
 Rules: forretningsregler for medlemmer 
@@ -176,7 +149,7 @@ DTOs: bestemmer formen på data
 Errorhandling: fælles fejlhåndtering 
  
 
-Mappestruktur: 
+## Mappestruktur: 
 
 Sportshold_fullstack/ 
 
@@ -184,29 +157,29 @@ Sportshold_fullstack/
 
 ── backend/ 
 
-── routes/         Definerer endpoints og kalder på controllere 
+    ── routes/         Definerer endpoints og kalder på controllere 
 
-── controllers/    Håndterer både request og response 
+    ── controllers/    Håndterer både request og response 
 
-── rules/          Håndtere regler for medlemmer i brugerflade 
+    ── rules/          Håndtere regler for medlemmer i brugerflade 
 
-── repositories/   Et samlet sted for databasekald  
+    ── repositories/   Et samlet sted for databasekald  
 
-── dtos/           Bestemmer formen på de data, der sendes 
+    ── dtos/           Bestemmer formen på de data, der sendes 
 
-── errorhandling/  En fælles fejlhåndtering 
+    ── errorhandling/  En fælles fejlhåndtering 
 
-── db.js           Vores databaseforbindelse 
+    ── db.js           Vores databaseforbindelse 
 
-── server.js       Starter serveren 
+    ── server.js       Starter serveren 
 
-── .env.example    Skabelon for vores api opsætning med databasen 
+    ── .env.example    Skabelon for vores api opsætning med databasen 
 
 └── database/           Databasefiler 
 
   
 
-Navngivning 
+## Navngivning 
 
 Lagfiler: ressource.lag.js, fx member.controller.js 
 Regler og hjælpefiler: camelCase, fx memberRules.js 
@@ -215,57 +188,31 @@ Mapper: små bogstaver, fx controllers
 Endpoints: engelsk flertal, fx /members 
  
 
-Ressourcer 
+## Ressourcer
 
-Ressource 
-Beskrivelse 
-Endpoint 
-Member 
-Medlemmer 
-/members 
-Coach 
-Trænere 
-/coaches 
-Team 
-Hold 
-/teams 
-Sport 
-Sportsgrene 
-/sports 
-Training 
-Træninger 
-/trainings 
-Facility 
-Faciliteter 
-/facilities 
-Alle ressourcer har de samme fem endpoints, her vist med /members: 
+- **Medlemmer:** `/members`
+- **Trænere:** `/coaches`
+- **Hold:** `/teams`
+- **Sportsgrene:** `/sports`
+- **Træninger:** `/trainings`
+- **Faciliteter:** `/facilities`
 
+Alle ressourcer har de samme fem endpoints, her vist med `/members`:
+
+- `GET /members`: hent alle
+- `GET /members/:id`: hent én
+- `POST /members`: opret
+- `PUT /members/:id`: opdater
+- `DELETE /members/:id`: slet
  
 
-Metode 
-Endpoint 
-Funktion 
-GET 
-/members 
-Hent alle 
-GET 
-/members/:id 
-Hent én 
-POST 
-/members 
-Opret 
-PUT 
-/members/:id 
-Opdater 
-DELETE 
-/members/:id 
-Slet 
-Teams har desuden GET /teams/:id/eligible-members, som henter de medlemmer, der kan komme på holdet. 
 
- 
+
+# Pseudokode 
 
 Pseudokode eller lignende for service-funktioner – ikke standard CRUD-operationer, men dem der er særlige i applikationen her. 
-FUNCTION getEligibleMembers(teamId) 
+
+## 1. FUNCTION getEligibleMembers(teamId) 
 Find holdets id fra requesten 
  
 Hent holdet fra databasen 
@@ -294,9 +241,7 @@ Lav listen om til JSON
  
 Returner listen med statuskode 200 
 
- 
-
-FUNCTION checkMemberFitsTeam(member, team) 
+## 2. FUNCTION checkMemberFitsTeam(member, team) 
 Modtag et medlem og et hold 
  
 Hvis holdet ikke er et mixhold: 
@@ -318,7 +263,7 @@ Returner fejl 409
 Ellers: 
 Godkend medlemmet 
 
-FUNCTION checkTeamReferences(teamData, teamId) 
+## 3. FUNCTION checkTeamReferences(teamData, teamId) 
 Modtag holdets oplysninger og id 
  
 Kontroller om sportsgrenen eksisterer 
@@ -374,9 +319,8 @@ Kontroller alder og køn med checkMemberFitsTeam
 Hvis alle kontroller er gennemført: 
 Fortsæt med oprettelse eller opdatering af holdet 
 
- 
 
-FUNCTION createMember(memberData) 
+## 4, FUNCTION createMember(memberData) 
 Hent medlemmets oplysninger fra request body 
  
 Kontroller om data er gyldige med DTO 
@@ -411,7 +355,7 @@ Returner medlemmet med statuskode 201
 
  
 
-FUNCTION coachIsBusy(coachId, teamId) 
+## 5. FUNCTION coachIsBusy(coachId, teamId) 
 Modtag trænerens id og holdets id 
  
 Find alle træninger for det valgte hold 
@@ -429,7 +373,7 @@ Returner false
 
  
 
-FUNCTION findDoubleBooking(training, ignoreId = 0) 
+## 6. FUNCTION findDoubleBooking(training, ignoreId = 0) 
 Modtag oplysningerne om træningen 
 og eventuelt id'et på træningen, der redigeres 
  
@@ -456,7 +400,7 @@ Returner false
 
  
 
-FUNCTION getSportsByMemberID(memberId) 
+## 7. FUNCTION getSportsByMemberID(memberId) 
 Modtag medlemmets id 
  
 Find medlemmets holdtilknytninger i team_members 
@@ -476,7 +420,7 @@ Returner en liste med sportsgrenenes navne
 
  
 
-FUNCTION updateMember(memberId, memberData) 
+## 8. FUNCTION updateMember(memberId, memberData)  
 Find medlemmets id fra requesten 
  
 Hent de nye oplysninger fra request body 
@@ -509,6 +453,8 @@ Lav medlemmet om til JSON
  
 Returner medlemmet med statuskode 200 
 
+
+# Endpoints
 API-beskrivelse – oversigt over alle endpoints med method og route 
 Ressource 
 Method 
@@ -640,8 +586,9 @@ DELETE
 Slet træning 
  
 
-Database 
-Beskrivelse af hvordan man kan få en lokal udgave af databasen til at udvikle på. 
+# Database 
+
+## Beskrivelse af opsætningen for en lokal database 
 Åben en ny query tool i pgadmin4 tryk på mappen ikonet og åbenbackuppen og kør den så vil hele databasen med reglerne, tabellerne m.v. komme ind. Dernæst åben .env og ret PGDATABASE, PGUSER og PGPASSWORD, så de passer til de korrekte navne. Start derefter serveren: 
 
 PGDATABASE: sportsklub 
@@ -649,9 +596,8 @@ PGUSER: hvilken bruger jeres database kører på f.eks. (postgres)
 PGPASSWORD: jeres kode til den database bruger. F.eks. (databasekode123) 
 Backenden kan nu startes som vist hvordan i steppet oppe under backend sektionen, den startes med npm run dev. 
 
-Komplet E/R-diagram (med angivelse af keys, datatyper og størrelser på alle felter i alle tabeller) 
-
-## Databasedesign
+## Komplet E/R-diagram 
+Angivelse af keys, datatyper og størrelser på alle felter i alle tabeller
 
 ![ER-diagram](./docs/images/erdiagram.png)
  
