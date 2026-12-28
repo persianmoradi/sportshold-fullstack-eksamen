@@ -1,11 +1,11 @@
 // EditTrainingPage: rediger en træning
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router";
-import { getTrainingById, updateTraining } from "../api/trainingApi.js";
-import { getTeams } from "../api/teamApi.js";
-import { getFacilities } from "../api/facilityApi.js";
-import TrainingForm from "../components/trainings/TrainingForm.jsx";
-import ErrorMessage from "../components/common/ErrorMessage.jsx";
+import { getTrainingById, updateTraining } from "../../api/trainingApi.js";
+import { getTeams } from "../../api/teamApi.js";
+import { getFacilities } from "../../api/facilityApi.js";
+import TrainingForm from "../../components/trainings/TrainingForm.jsx";
+import ErrorMessage from "../../components/common/ErrorMessage.jsx";
 
 export default function EditTrainingPage() {
     const { id } = useParams();

@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
-import ErrorMessage from "../components/common/ErrorMessage.jsx";
-import SuccessMessage from "../components/common/SuccessMessage.jsx";
+import ErrorMessage from "../../components/common/ErrorMessage.jsx";
+import SuccessMessage from "../../components/common/SuccessMessage.jsx";
 import { useParams, useNavigate, useLocation, Link } from "react-router";
 
 //Import af getMembers er fjernet
 
-import TeamInfo from "../components/teams/TeamInfo.jsx";
-import TeamMemberList from "../components/teams/TeamMemberList.jsx";
-import AddMemberToTeam from "../components/teams/AddMemberToTeam.jsx";
-import LoadingSpinner from "../components/common/LoadingSpinner.jsx";
+import TeamInfo from "../../components/teams/TeamInfo.jsx";
+import TeamMemberList from "../../components/teams/TeamMemberList.jsx";
+import AddMemberToTeam from "../../components/teams/AddMemberToTeam.jsx";
+import LoadingSpinner from "../../components/common/LoadingSpinner.jsx";
 
 import {
     getTeamById,
@@ -17,7 +17,7 @@ import {
     addMemberToTeam,
     removeMemberFromTeam,
     getEligibleMembers // NYT: Henter relevante medlemmer
-} from "../api/teamApi.js";
+} from "../../api/teamApi.js";
 
 export default function TeamDetailPage() {
     const { id } = useParams();

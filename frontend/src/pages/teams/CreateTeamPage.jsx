@@ -1,9 +1,9 @@
 
 import { useState } from "react";
-import ErrorMessage from "../components/common/ErrorMessage.jsx";
+import ErrorMessage from "../../components/common/ErrorMessage.jsx";
 import { useNavigate, Link } from "react-router";
-import { createTeam } from "../api/teamApi.js";
-import TeamForm from "../components/teams/TeamForm.jsx";
+import { createTeam } from "../../api/teamApi.js";
+import TeamForm from "../../components/teams/TeamForm.jsx";
 
 export default function CreateTeamPage() {
     const navigate = useNavigate();

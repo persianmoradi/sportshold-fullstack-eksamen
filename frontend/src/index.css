@@ -39,6 +39,13 @@ main {
   margin: 20px 0;
 }
 
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 20px 0;
+}
+
 /* Sidebar */
 nav {
   width: 240px;
@@ -205,6 +212,15 @@ select {
   background: var(--white);
   color: var(--c1);
   font: inherit;
+}
+
+/* Egen pil på dropdowns, så den ikke sidder helt ude i kanten */
+select {
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%234a5c6a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
 }
 
 input:focus,

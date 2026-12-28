@@ -1,11 +1,11 @@
 // TrainingDetailPage: info om én træning + rediger/slet
 import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router";
-import { getTrainingById, deleteTraining } from "../api/trainingApi.js";
-import { getTeams } from "../api/teamApi.js";
-import { getFacilities } from "../api/facilityApi.js";
-import ConfirmDialog from "../components/common/ConfirmDialog.jsx";
-import ErrorMessage from "../components/common/ErrorMessage.jsx";
+import { getTrainingById, deleteTraining } from "../../api/trainingApi.js";
+import { getTeams } from "../../api/teamApi.js";
+import { getFacilities } from "../../api/facilityApi.js";
+import ConfirmDialog from "../../components/common/ConfirmDialog.jsx";
+import ErrorMessage from "../../components/common/ErrorMessage.jsx";
 
 export default function TrainingDetailPage() {
     const { id } = useParams();

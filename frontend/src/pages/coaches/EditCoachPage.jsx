@@ -1,10 +1,10 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate, Link } from "react-router";
-import CoachForm from "../components/coaches/CoachForm.jsx";
-import ConfirmDialog from "../components/common/ConfirmDialog.jsx";
-import ErrorMessage from "../components/common/ErrorMessage.jsx";
-import { getCoachById, updateCoach, deleteCoach } from "../api/coachApi.js";
-import { getSports } from "../api/sportApi.js";
+import CoachForm from "../../components/coaches/CoachForm.jsx";
+import ConfirmDialog from "../../components/common/ConfirmDialog.jsx";
+import ErrorMessage from "../../components/common/ErrorMessage.jsx";
+import { getCoachById, updateCoach, deleteCoach } from "../../api/coachApi.js";
+import { getSports } from "../../api/sportApi.js";
 
 export default function EditCoachPage() {
     const { id } = useParams();

@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
-import ErrorMessage from "../components/common/ErrorMessage.jsx";
+import ErrorMessage from "../../components/common/ErrorMessage.jsx";
 import { useParams, useNavigate, Link } from "react-router";
-import { getTeamById, updateTeam } from "../api/teamApi.js";
-import TeamForm from "../components/teams/TeamForm.jsx";
+import { getTeamById, updateTeam } from "../../api/teamApi.js";
+import TeamForm from "../../components/teams/TeamForm.jsx";
 
 export default function EditTeamPage() {
     const { id } = useParams();

@@ -1,21 +1,21 @@
 import { BrowserRouter, Routes, Route } from "react-router";
 import Layout from "./components/layout/Layout.jsx";
-import DashboardPage from "./pages/DashboardPage.jsx";
-import TeamsPage from "./pages/TeamsPage.jsx";
-import TeamDetailPage from "./pages/TeamDetailPage.jsx";
-import CreateTeamPage from "./pages/CreateTeamPage.jsx";
-import EditTeamPage from "./pages/EditTeamPage.jsx";
-import CreateMemberPage from "./pages/CreateMemberPage.jsx";
-import MembersPage from "./pages/MembersPage.jsx";
-import TrainingsPage from "./pages/TrainingsPage.jsx";
-import TrainingDetailPage from "./pages/TrainingDetailPage.jsx";
-import EditTrainingPage from "./pages/EditTrainingPage.jsx";
-import CreateTrainingPage from "./pages/CreateTrainingPage.jsx";
-import MemberDetailPage from "./pages/MemberDetailPage.jsx";
-import EditMemberPage from "./pages/EditMemberPage.jsx";
-import CoachesPage from "./pages/CoachesPage.jsx";
-import CreateCoachPage from "./pages/CreateCoachPage.jsx";
-import EditCoachPage from "./pages/EditCoachPage.jsx";
+import DashboardPage from "./pages/dashboard/DashboardPage.jsx";
+import TeamsPage from "./pages/teams/TeamsPage.jsx";
+import TeamDetailPage from "./pages/teams/TeamDetailPage.jsx";
+import CreateTeamPage from "./pages/teams/CreateTeamPage.jsx";
+import EditTeamPage from "./pages/teams/EditTeamPage.jsx";
+import CreateMemberPage from "./pages/members/CreateMemberPage.jsx";
+import MembersPage from "./pages/members/MembersPage.jsx";
+import TrainingsPage from "./pages/trainings/TrainingsPage.jsx";
+import TrainingDetailPage from "./pages/trainings/TrainingDetailPage.jsx";
+import EditTrainingPage from "./pages/trainings/EditTrainingPage.jsx";
+import CreateTrainingPage from "./pages/trainings/CreateTrainingPage.jsx";
+import MemberDetailPage from "./pages/members/MemberDetailPage.jsx";
+import EditMemberPage from "./pages/members/EditMemberPage.jsx";
+import CoachesPage from "./pages/coaches/CoachesPage.jsx";
+import CreateCoachPage from "./pages/coaches/CreateCoachPage.jsx";
+import EditCoachPage from "./pages/coaches/EditCoachPage.jsx";
 
 export default function App() {
     return (
