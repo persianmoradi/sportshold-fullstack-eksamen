@@ -4,12 +4,12 @@ import Navbar from "./Navbar";
 
 function Layout() {
   return (
-    <>
-      <Navbar />
-      <main>
-        <Outlet />
-      </main>
-    </>
+  <div className="layout">
+    <Navbar />
+    <main>
+      <Outlet />
+    </main>
+  </div>
   );
 }
 
