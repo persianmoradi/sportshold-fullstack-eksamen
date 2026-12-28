@@ -1,4 +1,4 @@
-// Navbar: links til Dashboard, Medlemmer, Hold, Træninger
+// Navbar: links til Dashboard, Hold, Medlemmer, Trænere, Træninger
 import { useState } from "react";
 import { NavLink } from "react-router";
 
@@ -15,6 +15,13 @@ const groups = [
     links: [
       { to: "/members", label: "Alle medlemmer" },
       { to: "/members/create", label: "Opret medlem" },
+    ],
+  },
+  {
+    title: "Trænere",
+    links: [
+      { to: "/coaches", label: "Alle trænere" },
+      { to: "/coaches/create", label: "Opret træner" },
     ],
   },
   {
