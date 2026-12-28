@@ -35,7 +35,9 @@ export default function CreateMemberPage() {
 
         try {
             await createMember(member);
-            navigate(`/teams/${member.team_id}`);
+            navigate(`/teams/${member.team_id}`, {
+                state: { success: "Medlemmet blev oprettet" }
+            });
         } catch (error) {
             setError(error.message);
         }

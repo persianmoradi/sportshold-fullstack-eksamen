@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate, Link } from "react-router";
+import ErrorMessage from "../components/common/ErrorMessage.jsx";
+import SuccessMessage from "../components/common/SuccessMessage.jsx";
+import { useParams, useNavigate, useLocation, Link } from "react-router";
 
 //Import af getMembers er fjernet
 
@@ -29,6 +31,9 @@ export default function TeamDetailPage() {
 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    // Besked kan komme fra siden før (fx "Medlemmet blev oprettet")
+    const location = useLocation();
+    const [success, setSuccess] = useState(location.state?.success || null);
 
     useEffect(() => {
         async function loadTeam() {
@@ -63,6 +68,7 @@ export default function TeamDetailPage() {
 
     async function handleAddMember(memberId) {
         setError(null);
+        setSuccess(null);
 
         try {
             await addMemberToTeam(id, memberId);
@@ -74,6 +80,7 @@ export default function TeamDetailPage() {
             const eligibleMembers = await getEligibleMembers(id);
             setAvailableMembers(eligibleMembers);
 
+            setSuccess("Medlemmet blev tilføjet til holdet");
             return true;
         } catch (error) {
             setError(error.message);
@@ -91,6 +98,7 @@ export default function TeamDetailPage() {
         }
 
         setError(null);
+        setSuccess(null);
 
         try {
             await removeMemberFromTeam(id, memberId);
@@ -102,6 +110,7 @@ export default function TeamDetailPage() {
             const eligibleMembers = await getEligibleMembers(id);
             setAvailableMembers(eligibleMembers);
 
+            setSuccess("Medlemmet blev fjernet fra holdet");
         } catch (error) {
             setError(error.message);
         }
@@ -129,7 +138,7 @@ export default function TeamDetailPage() {
     }
 
     if (!team) {
-        return <p>{error || "Holdet blev ikke fundet."}</p>;
+        return <ErrorMessage message={error || "Holdet blev ikke fundet."} />;
     }
 
     return (
@@ -144,7 +153,8 @@ export default function TeamDetailPage() {
                 Slet hold
             </button>
 
-            {error && <p>{error}</p>}
+            <ErrorMessage message={error} />
+            <SuccessMessage message={success} />
 
             <TeamInfo
                 team={team}

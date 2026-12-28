@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from "react";
+import ErrorMessage from "../components/common/ErrorMessage.jsx";
 import { useNavigate, Link } from "react-router";
 import { createTraining } from "../api/trainingApi.js";
 import { getTeams } from "../api/teamApi.js";
@@ -43,7 +44,7 @@ export default function CreateTrainingPage() {
 
             <h1>Opret træning</h1>
 
-            {error && <p>{error}</p>}
+            <ErrorMessage message={error} />
 
             <TrainingForm
             teams={teams}

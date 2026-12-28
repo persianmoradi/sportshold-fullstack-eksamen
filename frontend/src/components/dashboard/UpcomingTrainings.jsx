@@ -6,21 +6,36 @@ export default function UpcomingTrainings({ trainings, teams, facilities }) {
     .slice(0, 5);
 
     return (
-        <div>
+        <div className="upcoming">
             <h2>Næste træninger</h2>
-            <ul>
-                {upcoming.map(training => {
-                    const team = teams.find(team => team.id === training.team_id);
-                    const facility = facilities.find(facility => facility.id === training.facility_id)
 
-                    return (
-                        <li key={training.id}>
-                            Sport: | {team?.sport_name} - {team?.name}
-                            Facility: | {facility?.name} - Start: | {new Date(training.starts_at).toLocaleString("da-DK")}
-                        </li>
-                    );
-                })}
-            </ul>
+            {upcoming.length === 0 ? (
+                <p>Ingen kommende træninger</p>
+            ) : (
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Hold</th>
+                            <th>Sted</th>
+                            <th>Start</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {upcoming.map(training => {
+                            const team = teams.find(team => team.id === training.team_id);
+                            const facility = facilities.find(facility => facility.id === training.facility_id);
+
+                            return (
+                                <tr key={training.id}>
+                                    <td>{team?.sport_name} - {team?.name}</td>
+                                    <td>{facility?.name}</td>
+                                    <td>{new Date(training.starts_at).toLocaleString("da-DK")}</td>
+                                </tr>
+                            );
+                        })}
+                    </tbody>
+                </table>
+            )}
         </div>
     );
 }

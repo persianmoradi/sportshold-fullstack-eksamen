@@ -1,5 +1,6 @@
 
 import { useState } from "react";
+import ErrorMessage from "../components/common/ErrorMessage.jsx";
 import { useNavigate, Link } from "react-router";
 import { createTeam } from "../api/teamApi.js";
 import TeamForm from "../components/teams/TeamForm.jsx";
@@ -34,7 +35,7 @@ export default function CreateTeamPage() {
 
             <h1>Opret hold</h1>
 
-            {error && <p>{error}</p>}
+            <ErrorMessage message={error} />
 
             <TeamForm
                 initialTeam={initialTeam}
