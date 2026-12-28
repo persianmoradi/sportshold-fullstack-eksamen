@@ -1,5 +1,6 @@
 // TrainingsPage: oversigt + opret træning
 import { useState, useEffect } from "react";
+import ErrorMessage from "../components/common/ErrorMessage.jsx";
 import { getTrainings, deleteTraining } from "../api/trainingApi.js";
 import { getTeams } from "../api/teamApi.js";
 import { getFacilities } from "../api/facilityApi.js";
@@ -54,7 +55,7 @@ export default function TrainingsPage() {
     }
 
     if (error) {
-        return <p>{error}</p>;
+        return <ErrorMessage message={error} />;
     }
 
     const filteredTrainings = trainings.filter(training => {

@@ -8,7 +8,7 @@
   --bg: #eef0f0;
   --white: #ffffff;
 
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 16px;
   line-height: 1.5;
   color: var(--c2);
@@ -235,14 +235,21 @@ th {
 }
 
 /* Dashboard */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
 .stat-card {
-  display: inline-block;
-  min-width: 200px;
-  margin: 0 16px 16px 0;
-  padding: 16px 24px;
+  padding: 24px;
   border-radius: 12px;
   background: var(--white);
-  vertical-align: top;
+}
+
+.upcoming h2 {
+  margin-bottom: 0;
 }
 
 .stat-card h2 {
@@ -254,15 +261,25 @@ th {
 
 .stat-card p {
   margin: 0;
-  font-size: 28px;
+  font-size: 36px;
   font-weight: 600;
   color: var(--c1);
 }
 
-/* Fejlbesked */
-[role="alert"] {
-  padding: 8px 12px;
+/* Fejl- og succesbeskeder */
+.message {
+  margin: 16px 0;
+  padding: 14px 16px;
   border-radius: 8px;
-  background: var(--c6);
-  color: var(--c1);
+  font-weight: 500;
+}
+
+.message.error {
+  background: #fdecec;
+  color: #8e1b1b;
+}
+
+.message.success {
+  background: #e7f5ea;
+  color: #1b5e20;
 }

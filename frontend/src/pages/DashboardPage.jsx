@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import ErrorMessage from "../components/common/ErrorMessage.jsx";
 import StatCard from "../components/dashboard/StatCard.jsx";
 import UpcomingTrainings from "../components/dashboard/UpcomingTrainings.jsx";
 import { getTeams } from "../api/teamApi.js";
@@ -36,15 +37,17 @@ export default function DashboardPage() {
     }
 
     if (error) {
-        return <p>{error}</p>;
+        return <ErrorMessage message={error} />;
     }
 
     return (
       <div>
         <h1>Dashboard</h1>
-        <StatCard title="Antal medlemmer" value={members.length} />
-        <StatCard title="Antal hold" value={teams.length} />
-        <StatCard title="Antal træninger" value={trainings.length} />
+        <div className="stat-grid">
+          <StatCard title="Antal medlemmer" value={members.length} />
+          <StatCard title="Antal hold" value={teams.length} />
+          <StatCard title="Antal træninger" value={trainings.length} />
+        </div>
         <UpcomingTrainings trainings={trainings} teams={teams} facilities={facilities} />
       </div>
     );

@@ -1,6 +1,7 @@
 // TeamForm: form til både opret og rediger hold
 
 import { useState, useEffect } from "react";
+import ErrorMessage from "../common/ErrorMessage.jsx";
 import { getSports } from "../../api/sportApi.js";
 import { getCoaches } from "../../api/coachApi.js";
 
@@ -79,7 +80,7 @@ export default function TeamForm({
     }
 
     if (loading) return <p>Indlæser formular...</p>;
-    if (error) return <p>{error}</p>;
+    if (error) return <ErrorMessage message={error} />;
 
     return (
         <form onSubmit={handleSubmit}>

@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import ErrorMessage from "../components/common/ErrorMessage.jsx";
 import { getTeams } from "../api/teamApi.js";
 import { Link } from "react-router";
 import TeamList from "../components/teams/TeamList.jsx";
@@ -29,7 +30,7 @@ export default function TeamsPage() {
     }
 
     if (error) {
-        return <p>{error}</p>;
+        return <ErrorMessage message={error} />;
     }
 
     return (

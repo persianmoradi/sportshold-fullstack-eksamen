@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import ErrorMessage from "../components/common/ErrorMessage.jsx";
 import { useParams, useNavigate, Link } from "react-router";
 import { getTeamById, updateTeam } from "../api/teamApi.js";
 import TeamForm from "../components/teams/TeamForm.jsx";
@@ -51,7 +52,7 @@ export default function EditTeamPage() {
     }
 
     if (!team) {
-        return <p>{error || "Holdet blev ikke fundet."}</p>;
+        return <ErrorMessage message={error || "Holdet blev ikke fundet."} />;
     }
 
     return (
@@ -60,7 +61,7 @@ export default function EditTeamPage() {
 
             <h1>Rediger hold</h1>
 
-            {error && <p>{error}</p>}
+            <ErrorMessage message={error} />
 
             <TeamForm
                 key={id}
